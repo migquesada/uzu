@@ -399,6 +399,162 @@ details summary{cursor:pointer;color:var(--green);font-weight:700;margin-top:6px
 .invrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}.invrow:first-of-type{border-top:0}.invrow .who{flex:1;min-width:180px}.invrow .who small{display:block;color:var(--muted)}
 .rolepick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.rolepick button{text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;color:var(--ink)}
 .rolepick button b{display:block;font-size:16px}.rolepick button small{color:var(--muted);font-size:13px}.rolepick button.on{border-color:var(--green);background:#eef5ee;box-shadow:0 0 0 1px var(--green) inset}
+/* ===== Playtomic / TidyHQ view ===== */
+.skintog{display:inline-flex;border-radius:999px;padding:3px;background:rgba(255,255,255,.12);gap:2px;font-size:12px;white-space:nowrap}
+.skintog button{border:0;background:transparent;color:inherit;padding:5px 10px;border-radius:999px;font-weight:600;opacity:.75}
+.skintog button.on{background:#fff;color:#0b1e35;opacity:1}
+.links .skintog{margin-left:6px}.nav .skintog .lg{display:none}
+body.skin-pt{background:#f3f5f9;color:#0b1e35;--ptb:#2753f5;--ptn:#0b1e35;--ptl:#e6ebf3;--tdg:#14a07c}
+body.skin-pt .skintog{background:#eef1f7;color:#0b1e35}
+body.skin-pt .skintog button.on{background:#0b1e35;color:#fff}
+body.skin-pt .skintog.dark{background:rgba(255,255,255,.1);color:#fff;display:flex;margin-bottom:8px}.skintog.dark button{flex:1;padding:6px 4px}.btn.pt-btn,.pt-nav .btn{white-space:nowrap}.pm-col{flex:1 0 180px}
+body.skin-pt .skintog.dark button.on{background:#fff;color:#0b1e35}
+body.skin-pt footer,body.skin-pt .foot{display:none}
+.pt-btn{background:var(--ptb)!important;color:#fff!important;border:0!important;border-radius:10px!important;font-weight:700}
+.pt-ghost{background:#fff!important;color:var(--ptn)!important;border:1px solid #d6dce8!important;border-radius:10px!important}
+.td-btn{background:var(--tdg)!important;color:#fff!important;border:0!important;border-radius:6px!important;font-weight:600}
+.td-ghost{background:#fff!important;color:#24443a!important;border:1px solid #cfdcd6!important;border-radius:6px!important}
+.pt-blue{color:var(--ptb)!important}body.skin-pt .modal .box{background:#fff;border-radius:16px}body.skin-pt .modal h3{font-family:Inter,sans-serif;font-weight:800}
+/* player app */
+.pt-nav{background:#fff;border-bottom:1px solid var(--ptl);position:sticky;top:0;z-index:30}
+.pt-wrap{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:12px}
+.pt-nav .pt-wrap{height:60px}
+.pt-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.pt-brand b{display:block;font-size:15px}.pt-brand small{display:block;color:#5f6b80;font-size:12px}
+.pt-logo{width:34px;height:34px;border-radius:10px;background:var(--ptn);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.pt-logo.big{width:64px;height:64px;border-radius:16px;font-size:28px;border:4px solid #fff;margin-top:-36px;flex:none}
+.pt-me{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600}
+.pt-tabs{background:#fff;border-bottom:1px solid var(--ptl);position:sticky;top:60px;z-index:29}
+.pt-tabs .pt-wrap{overflow-x:auto;gap:4px;scrollbar-width:none}
+.pt-tabs a{padding:13px 12px 11px;text-decoration:none;font-weight:600;color:#5f6b80;border-bottom:3px solid transparent;white-space:nowrap}
+.pt-tabs a.on{color:var(--ptn);border-color:var(--ptb)}
+.pt-bottom{display:none}
+.pt-page{padding:18px 0 40px}
+.pt-page .pt-wrap{display:block}
+.pt-club{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(11,30,53,.06)}
+.pt-cover{height:200px;background:#ccd center/cover}
+.pt-ci{display:flex;gap:14px;padding:0 18px 16px}
+.pt-ci h1{font:800 24px/1.2 Inter,sans-serif;margin:10px 0 2px}
+.pt-amen{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pt-amen span,.pt-lv span{background:#eef1f7;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.pt-big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.pt-bigc{background:var(--ptn);color:#fff;border-radius:16px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.pt-bigc.alt{background:var(--ptb)}
+.pt-bigc i{font-style:normal;font-size:22px}.pt-bigc b{font-size:18px}.pt-bigc span{opacity:.8;font-size:13px}
+.pt-sech{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 8px}
+.pt-sech h3{margin:0;font:800 18px Inter,sans-serif}.pt-sech a{color:var(--ptb);font-weight:700;text-decoration:none;font-size:14px}
+.pt-hscroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.pt-match{flex:0 0 260px;scroll-snap-align:start;background:#fff;border-radius:16px;padding:14px;text-decoration:none;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(11,30,53,.06);position:relative}
+.pt-mh{display:flex;justify-content:space-between;font-size:12px;color:#5f6b80;font-weight:600}.pt-mh em{font-style:normal;color:var(--ptb)}
+.pt-match>b{font-size:16px}
+.pt-lv{display:flex;flex-wrap:wrap;gap:4px}
+.pt-slots{display:flex;align-items:center;gap:6px}
+.pt-slots i{width:34px;height:34px;border-radius:50%;border:2px dashed #b9c3d6;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:var(--ptb);font-weight:800}
+.pt-slots i.f{border:0;background:var(--ptn);color:#fff}
+.pt-slots small{margin-left:4px;color:#5f6b80;font-weight:600}
+.pt-mf{display:flex;justify-content:space-between;font-size:12px;color:#5f6b80;border-top:1px solid var(--ptl);padding-top:8px}.pt-mf b{color:var(--ptn);font-size:14px}
+.pt-full{position:absolute;top:12px;right:12px;background:#ffe8e6;color:#b42318;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.pt-info{background:#fff;border-radius:16px;padding:6px 16px;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.pt-info div{padding:10px 0;border-bottom:1px solid var(--ptl)}.pt-info b{display:block;font-size:12px;color:#5f6b80}.pt-info a{color:var(--ptb)}
+body.skin-pt .pt-inner .card,body.skin-pt .pt-inner .x-pcard{background:#fff;border-color:var(--ptl);border-radius:16px}
+body.skin-pt .pt-inner .btn.b-green,body.skin-pt .pt-inner .btn.b-gold{background:var(--ptb);color:#fff;border-color:var(--ptb);border-radius:10px}
+body.skin-pt .pt-inner .seg button.on,body.skin-pt .pt-inner .chips2 button.on{background:var(--ptn);color:#fff}
+body.skin-pt .pt-inner h2,body.skin-pt .pt-inner h1{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.01em}
+body.skin-pt .pt-inner .hero,body.skin-pt .pt-inner .x-hero{border-radius:16px}
+/* manager shell */
+body.skin-pt .pm-shell{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+.pm-side{background:#0b1e35;color:#c9d3e3;padding:14px 10px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.pm-club{display:flex;gap:10px;align-items:center;padding:6px 8px 14px;color:#fff}.pm-club small{display:block;color:#8b98ad;font-size:11px}
+.pm-dot{width:34px;height:34px;border-radius:10px;background:#2753f5;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.pm-sec{font-size:10px;letter-spacing:.12em;font-weight:700;color:#7f8ca3;padding:14px 10px 6px}
+.pm-sec.td{color:#5fd3b3}
+.pm-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#c9d3e3;padding:8px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.pm-item i{font-style:normal;width:18px;text-align:center;opacity:.8}
+.pm-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.pm-item.on{background:#2753f5;color:#fff}.pm-item.td.on{background:#14a07c}
+.pm-item em{margin-left:auto;background:#f04438;color:#fff;font-style:normal;font-size:11px;border-radius:999px;padding:0 7px}
+.pm-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}.pm-foot small{display:block;color:#7f8ca3;padding:6px 10px;font-size:11px;word-break:break-all}
+.pm-main{min-width:0;background:#f3f5f9}
+.pm-top{display:flex;align-items:center;gap:12px;padding:16px 24px;background:#fff;border-bottom:1px solid var(--ptl);position:sticky;top:0;z-index:5}
+.pm-top h2{margin:0;font:800 22px Inter,sans-serif}.pm-crumb{font-size:12px;color:#5f6b80;font-weight:600}
+.td .pm-crumb{color:#14a07c}
+.pm-acts{margin-left:auto}.pm-burger{display:none;border:0;background:#eef1f7;border-radius:8px;width:38px;height:38px}
+.pm-body{padding:20px 24px 60px}
+.pm-body .card{border-radius:12px;background:#fff;border-color:var(--ptl)}
+.pm-shell.pm .pm-body .btn.b-green,.pm-shell.pm .pm-body .btn.b-gold{background:#2753f5;border-color:#2753f5;color:#fff;border-radius:8px}
+.pm-shell.td .pm-body .btn.b-green,.pm-shell.td .pm-body .btn.b-gold{background:#14a07c;border-color:#14a07c;color:#fff;border-radius:6px}
+.pm-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.pm-kpi{background:#fff;border:1px solid var(--ptl);border-radius:12px;padding:14px;text-align:left;display:flex;flex-direction:column}
+.pm-kpi b{font:800 26px Inter,sans-serif;color:#0b1e35}.pm-kpi span{font-weight:600;font-size:13px}.pm-kpi small{color:#5f6b80;font-size:12px}
+.pm-kpi:hover{border-color:#2753f5}
+.pm-card{background:#fff;border:1px solid var(--ptl);border-radius:12px;padding:14px;margin-bottom:14px}
+.pm-ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pm-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pm-date{margin:0 8px;font-size:16px}.pm-search{max-width:260px;margin-left:auto}
+.pm-legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:12px;font-weight:600}
+.pm-legend span{padding:3px 9px;border-radius:6px}
+.pm-grid-wrap{overflow-x:auto;background:#fff;border:1px solid var(--ptl);border-radius:12px}
+.pm-grid{display:flex;position:relative;min-width:max-content}
+.pm-hours{width:64px;flex:none;font-size:11px;color:#5f6b80;text-align:right;padding-right:6px}
+.pm-hours div:not(.pm-colh){border-top:1px solid transparent;transform:translateY(-7px)}
+.pm-col{width:180px;flex:none;border-left:1px solid var(--ptl)}
+.pm-colh{height:34px;line-height:34px;text-align:center;font-weight:700;font-size:13px;border-bottom:1px solid var(--ptl);background:#f8f9fc;position:sticky;top:0}
+.pm-colb{position:relative;background:repeating-linear-gradient(#fff 0 29px,#eef1f7 29px 30px)}
+.pm-slot{display:block;width:100%;height:30px;border:0;background:transparent}
+.pm-slot:hover{background:rgba(39,83,245,.08)}
+.pm-ev{position:absolute;left:4px;right:4px;border-radius:8px;padding:4px 7px;font-size:11px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;gap:1px;border-left:4px solid;transition:opacity .15s}
+.pm-ev b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pm-ev small{opacity:.8}
+.pm-ev.dim{opacity:.2;filter:grayscale(1)}
+.ev-book{background:#e8eeff;border-color:#2753f5;color:#14286e}
+.ev-match{background:#e3f8ef;border-color:#12b76a;color:#0b5236}
+.ev-class{background:#f1ebff;border-color:#7a5af8;color:#3e1c96}
+.ev-foot{background:#fff1e6;border-color:#f79009;color:#7a3e05}
+.ev-act{background:#eef1f7;border-color:#667085;color:#344054}
+.chip-red{background:#f04438;color:#fff;font-style:normal;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;align-self:flex-start}
+.pm-legend .chip-red{font-size:12px;padding:3px 9px;border-radius:6px}
+.note-dot{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#0b1e35}
+.pm-now{position:absolute;left:64px;right:0;height:2px;background:#f04438;z-index:3;pointer-events:none}
+.pm-tbl,.td-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.pm-tbl th,.td-tbl th{text-align:left;font-size:12px;color:#5f6b80;font-weight:600;padding:10px;border-bottom:1px solid var(--ptl);white-space:nowrap}
+.pm-tbl td,.td-tbl td{padding:10px;border-bottom:1px solid #f0f2f6;vertical-align:middle}
+.pm-tbl tr.click:hover td{background:#f6f8ff;cursor:pointer}
+.pm-who{display:flex;gap:10px;align-items:center}.pm-who small{display:block;color:#5f6b80;font-size:12px}
+.pm-pill{background:#eef1f7;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.pm-pill.td-active,.pm-pill.td-expiring{background:#e8eeff;color:#2753f5}
+.td-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.td-search{max-width:280px}
+.td-filter{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfdcd6;border-radius:6px;padding:0 8px;background:#fff;font-size:13px;font-weight:600}
+.td-filter select{border:0;background:transparent;padding:7px 0}
+.td-actions{display:flex;gap:6px}
+.td-card{background:#fff;border:1px solid #dfe7e3;border-radius:6px;margin-bottom:14px}
+.td-h{font-weight:700;padding:12px 14px;border-bottom:1px solid #dfe7e3;background:#f6faf8}
+.td-name{color:#0f7a5e;font-weight:600;text-decoration:none}.td-name:hover{text-decoration:underline}
+.td-st{border-radius:4px;padding:2px 8px;font-size:12px;font-weight:700}
+.td-active{background:#dcf5ea;color:#0f7a5e}.td-expiring{background:#fff4d6;color:#8a5a00}.td-expired{background:#fde4e1;color:#b42318}.td-partial{background:#e6eefc;color:#1d4ed8}
+.td-sums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.td-sum{border:0;border-radius:6px;padding:16px;text-align:left;display:flex;flex-direction:column}
+.td-sum b{font:800 28px Inter,sans-serif}.td-sum span{font-weight:600;font-size:13px}
+.td-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.td-group{background:#fff;border:1px solid #dfe7e3;border-left:4px solid #14a07c;border-radius:6px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:3px}
+.td-group span{font-size:13px;color:#5f6b80}.td-group em{font-style:normal;font-weight:700;color:#0f7a5e;font-size:13px}
+@media (max-width:860px){
+  body.skin-pt .pm-shell{grid-template-columns:1fr}
+  .pm-side{position:fixed;left:0;top:0;bottom:0;width:248px;z-index:60;transform:translateX(-100%);transition:transform .2s}
+  body.pm-open .pm-side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .pm-burger{display:inline-block}.pm-top{padding:12px 14px}.pm-body{padding:14px}
+  .pm-kpis,.td-sums{grid-template-columns:1fr 1fr}.td-groups{grid-template-columns:1fr}
+  .pm-search{margin-left:0;max-width:none;flex:1 1 100%}
+}
+@media (max-width:700px){
+  .pt-nav .skintog{font-size:11px}.pt-nav .skintog button{padding:4px 8px}.pt-nav .skintog .lg{display:none}.pm-acts .btn{font-size:13px;padding:8px 12px}.pm-crumb{display:none}.pt-brand small{display:none}.pt-me span{display:none}
+  .pt-tabs{display:none}
+  .pt-bottom{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ptl);z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+  .pt-bottom a{flex:1;text-align:center;text-decoration:none;font-size:11px;font-weight:600;color:#5f6b80;padding:7px 0}
+  .pt-bottom a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
+  .pt-bottom a.on{color:var(--ptb)}
+  body.skin-pt #app{padding-bottom:64px}
+  .pt-big{grid-template-columns:1fr}.pt-info{grid-template-columns:1fr}.pt-cover{height:150px}
+}
 </style>
 </head>
 <body>
@@ -2010,6 +2166,187 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target
 document.addEventListener('click', ev => { const k = ev.target.closest('#pf-kind [data-v]'); if (k) setTimeout(() => { const w = $('pf-pollw'); if (w) w.style.display = k.dataset.v === 'poll' ? '' : 'none'; }, 0); });
 document.addEventListener('input', ev => { if (ev.target.id === 'rs-txt') { const r = parseResults(ev.target.value), pv = $('rs-prev'); if (pv) pv.innerHTML = r.length ? r.length + ' players read · top 3: ' + r.slice(0, 3).map(x => esc(x.name) + ' ' + (x.avg != null ? x.avg + ' avg' : x.pts)).join(', ') : ''; } if (ev.target.id === 'fr-q') { clearTimeout(frTimer); const q = ev.target.value; frTimer = setTimeout(() => frSearch(q), 280); } });
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+
+/* ---------- "Familiar view": Playtomic-style player app + Playtomic Manager / TidyHQ-style staff admin ---------- */
+const SKIN = { get() { try { return localStorage.getItem('uzu_skin') || 'uzu'; } catch (e) { return 'uzu'; } } };
+S.skin = SKIN.get();
+function applySkin() { document.body.classList.toggle('skin-pt', S.skin === 'pt'); }
+applySkin();
+function setSkin(v) { S.skin = v; try { localStorage.setItem('uzu_skin', v); } catch (e) {} applySkin(); route(); window.scrollTo(0, 0); toast(v === 'pt' ? 'Playtomic & TidyHQ view on' : 'UZU view on'); }
+const skinToggle = cls => '<div class="skintog ' + (cls || '') + '" role="group" aria-label="Choose the look"><button data-act="skin" data-v="uzu" class="' + (S.skin !== 'pt' ? 'on' : '') + '">UZU<span class="lg"> view</span></button><button data-act="skin" data-v="pt" class="' + (S.skin === 'pt' ? 'on' : '') + '" title="Looks and works like Playtomic (bookings) and TidyHQ (members)">Playtomic<span class="lg"> / TidyHQ</span></button></div>';
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, v = b.dataset.v;
+  if (a === 'skin') { ev.preventDefault(); setSkin(v); }
+  else if (a === 'ptday') { S.sheetDate = v === 'today' ? manilaToday() : addDays(S.sheetDate || manilaToday(), +v); route(); }
+  else if (a === 'ptslot') { openModal('<button class="x" data-act="close">✕</button><div class="ptype pt-blue">New booking</div><h3>' + esc(b.dataset.court) + '</h3><div class="muted">' + esc(fmtDay(b.dataset.d)) + ' · from ' + esc(fmtT(b.dataset.t)) + '</div>' +
+      '<div class="grid g2" style="margin-top:12px"><label class="field"><span>COURT</span><select class="inp" id="sc-court">' + (cache.courts || []).map(c => '<option value="' + c.id + '"' + (c.id === b.dataset.cid ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</select></label><label class="field"><span>DATE</span><input type="date" class="inp" id="sc-date" value="' + b.dataset.d + '"></label>' +
+      '<label class="field"><span>START</span><input type="time" class="inp" id="sc-start" value="' + b.dataset.t + '"></label><label class="field"><span>END (90 MIN DEFAULT)</span><input type="time" class="inp" id="sc-end" value="' + (() => { const m = mins(b.dataset.t) + 90; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); })() + '"></label>' +
+      '<label class="field"><span>CUSTOMER NAME</span><input class="inp" id="sc-name" placeholder="Full name"></label><label class="field"><span>MOBILE</span><input class="inp" id="sc-phone" placeholder="Optional"></label></div>' +
+      '<button class="btn pt-btn" style="margin-top:12px;width:100%" data-act="staffcourt">Create booking</button>'); }
+  else if (a === 'ptsearch') { /* handled by input */ }
+  else if (a === 'tdf') { S.tdF = v; S.staffTab = 'td_contacts'; route(); }
+  else if (a === 'tdexport' || a === 'pmexport') { ptExport(a === 'tdexport' ? 'contacts' : 'customers'); }
+  else if (a === 'tdmail') { const em = [...document.querySelectorAll('.td-chk:checked')].map(x => x.dataset.email).filter(Boolean); if (!em.length) return toast('Tick the contacts you want to email first', true); navigator.clipboard && navigator.clipboard.writeText(em.join(', ')); toast(em.length + ' email address' + (em.length > 1 ? 'es' : '') + ' copied — paste them into BCC'); }
+  else if (a === 'tdall') { document.querySelectorAll('.td-chk').forEach(x => x.checked = b.checked); }
+  else if (a === 'ptside') { document.body.classList.toggle('pm-open'); }
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'pt-q') { S.ptQ = ev.target.value; const q = S.ptQ.toLowerCase().trim(); document.querySelectorAll('.pm-ev').forEach(e => e.classList.toggle('dim', !!q && !e.dataset.s.includes(q))); }
+  if (ev.target.id === 'td-q' || ev.target.id === 'pm-q') { const q = ev.target.value.toLowerCase().trim(); S[ev.target.id === 'td-q' ? 'tdQ' : 'pmQ'] = ev.target.value; document.querySelectorAll('tr[data-s]').forEach(r => r.style.display = !q || r.dataset.s.includes(q) ? '' : 'none'); }
+  if (ev.target.id === 'td-fs') { S.tdF = ev.target.value; route(); }
+});
+document.addEventListener('change', ev => { if (ev.target.id === 'td-fs') { S.tdF = ev.target.value; route(); } });
+
+/* membership status the way TidyHQ names it */
+function tdStatus(p) {
+  if (p.to_review > 0 || p.membership_requested) return ['Partial', 'td-partial'];
+  if (p.active) { if (p.member_until && p.member_until <= addDays(manilaToday(), 30)) return ['Expiring', 'td-expiring']; return ['Active', 'td-active']; }
+  if (p.is_member && p.member_until && p.member_until < manilaToday()) return ['Expired', 'td-expired'];
+  return ['—', ''];
+}
+const tdLevel = p => p.family_of ? 'Family (' + p.family_of + ')' : p.active || p.is_member ? (p.member_plan && !/^membership\b/i.test(p.member_plan) ? String(p.member_plan).split(' · ')[0].replace(/^\w/, c => c.toUpperCase()) : 'Standard membership') : 'Non-member';
+function tdGroupsOf(p) { const g = []; if (p.active) g.push('Members'); if (p.is_staff) g.push('Staff'); if (+p.credits > 0) g.push('Wallet holders'); if (p.family_of) g.push('Families'); if (!p.active && !p.is_member && !p.family_of) g.push('Registrants'); return g; }
+function csv(rows) { return rows.map(r => r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"').join(',')).join('\n'); }
+async function ptExport(kind) {
+  const d = await peopleData(); let rows;
+  if (kind === 'contacts') rows = [['First name', 'Last name', 'Nickname', 'Email', 'Phone', 'Membership level', 'Membership status', 'Expiry', 'Groups', 'Created']].concat(d.accounts.map(p => { const n = (p.full_name || '').split(' '); return [n[0], n.slice(1).join(' '), p.nickname, p.email, p.phone, tdLevel(p), tdStatus(p)[0], p.member_until, tdGroupsOf(p).join('; '), String(p.created_at || '').slice(0, 10)]; }));
+  else rows = [['Name', 'Email', 'Phone', 'Category & membership', 'Wallet', 'Bookings', 'Last booking', 'Type']].concat(d.accounts.map(p => [p.full_name, p.email, p.phone, tdLevel(p), +p.credits || 0, p.bookings, p.last_date, 'App user'])).concat(d.guests.map(g => [g.name, g.email, g.phone, 'Guest', 0, g.bookings, g.last_date, 'Club-only']));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv(rows)], { type: 'text/csv' })); a.download = 'uzu-' + kind + '-' + manilaToday() + '.csv'; a.click(); toast('Exported ' + (rows.length - 1) + ' rows');
+}
+
+/* ---------- STAFF: manager shell ---------- */
+const PM_NAV = [
+  ['PLAYTOMIC MANAGER · BOOKINGS', 'pm', [['pm_dash', '▦', 'Dashboard'], ['sheet', '▤', 'Schedule'], ['bookings', '☰', 'Reservations'], ['groups', '⚇', 'Matches'], ['sessions', '✎', 'Academy'], ['results', '🏆', 'Tournaments'], ['pm_customers', '☺', 'Customers'], ['credits', '◎', 'Wallets'], ['courts', '⚙', 'Courts & prices'], ['extras', '✚', 'Extras']]],
+  ['TIDYHQ · MEMBERS', 'td', [['td_contacts', '☷', 'Contacts'], ['td_groups', '⚑', 'Groups'], ['td_members', '★', 'Memberships'], ['weekly', '◷', 'Events'], ['news', '✉', 'Communicate'], ['emails', '⇄', 'Email log'], ['team', '⚿', 'Admins & roles']]]
+];
+const PM_FN = { pm_dash: () => pmDash(), sheet: () => pmSchedule(), pm_customers: () => pmCustomers(), td_contacts: () => tdContacts(), td_members: () => tdMemberships(), td_groups: () => tdGroups() };
+const _viewStaff = viewStaff;
+viewStaff = async function () {
+  if (S.skin !== 'pt' || !S.user || !S.staff) return _viewStaff();
+  const [{ data: st }] = await Promise.all([sb.rpc('uzu_staff_stats'), peopleData(true)]); S._st = st || {};
+  const cnt = { bookings: S._st.pending, td_members: (S._st.to_review || 0) + (S._st.requests || 0), groups: S._st.groups, credits: S._st.topups };
+  const sec = PM_NAV.find(g => g[2].some(i => i[0] === S.staffTab)) || PM_NAV[0];
+  const cur = sec[2].find(i => i[0] === S.staffTab) || ['', '', 'Staff'];
+  const side = PM_NAV.map(g => '<div class="pm-sec ' + g[1] + '">' + g[0] + '</div>' + g[2].map(i => '<button data-act="stafftab" data-v="' + i[0] + '" class="pm-item ' + g[1] + (S.staffTab === i[0] ? ' on' : '') + '"><i>' + i[1] + '</i>' + i[2] + (cnt[i[0]] ? '<em>' + cnt[i[0]] + '</em>' : '') + '</button>').join('')).join('');
+  const legacy = { people: stPeople, today: stToday, bookings: stBookings, sessions: stSessions, weekly: stWeekly, courts: stCourts, groups: stGroups, news: stNews, results: stResults, credits: stCredits, extras: stExtras, emails: () => stEmails(S._st), team: () => stTeam(S._st) };
+  const body = await (PM_FN[S.staffTab] || legacy[S.staffTab] || pmDash)();
+  return '<div class="pm-shell ' + sec[1] + '"><aside class="pm-side"><div class="pm-club"><span class="pm-dot">U</span><div><b>UZU Club</b><small>El Nido · Padel & football</small></div></div>' + side + '<div class="pm-foot">' + skinToggle('dark') + '<button class="pm-item" data-act="mode" data-v="player"><i>⇆</i>Player app view</button><button class="pm-item" data-act="signout"><i>⎋</i>Sign out</button><small>' + esc(S.user.email) + '</small></div></aside>' +
+    '<main class="pm-main"><div class="pm-top"><button class="pm-burger" data-act="ptside" aria-label="Menu">☰</button><div><div class="pm-crumb">' + esc(sec[1] === 'td' ? 'TidyHQ · Members' : 'Playtomic Manager · Bookings') + '</div><h2>' + esc(cur[2]) + '</h2></div><div class="pm-acts">' +
+    (sec[1] === 'td' ? '<button class="btn td-btn" data-act="invitenew" data-v="player">+ New Contact</button>' : '<button class="btn pt-btn" data-act="invitenew" data-v="player">+ New Customer</button>') + '</div></div><div class="pm-body">' + body + '</div></main></div>';
+};
+
+async function pmDash() {
+  const s = S._st || {}; const T = manilaToday();
+  const [cs, sess, bk] = await Promise.all([courts(), sessionsBetween(T, T, false), sb.from('uzu_bookings').select('kind,court_id,session_id,start_time,end_time,status,amount,date').eq('date', T).in('status', ['confirmed', 'pending'])]);
+  const B = bk.data || []; const padel = cs.filter(c => c.sport !== 'football'); const open = padel.length * 15 * 60;
+  const used = B.filter(b => b.kind === 'court' && padel.some(c => c.id === b.court_id)).reduce((n, b) => n + mins(b.end_time) - mins(b.start_time), 0) + sess.filter(x => (x.court_ids || []).some(id => padel.some(c => c.id === id))).reduce((n, x) => n + (mins(x.end_time) - mins(x.start_time)) * (x.court_ids || []).filter(id => padel.some(c => c.id === id)).length, 0);
+  const occ = open ? Math.min(100, Math.round(used / open * 100)) : 0; const rev = B.filter(b => b.status === 'confirmed').reduce((n, b) => n + (+b.amount || 0), 0);
+  const kpi = (n, l, sub, tab) => '<button class="pm-kpi" ' + (tab ? 'data-act="stafftab" data-v="' + tab + '"' : '') + '><b>' + n + '</b><span>' + l + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+  return '<div class="pm-kpis">' + kpi(occ + '%', 'Court occupancy today', 'Padel courts, 7 AM–10 PM', 'sheet') + kpi(s.today || 0, 'Players booked today', (s.week || 0) + ' in the next 7 days', 'sheet') + kpi(peso(rev) || '₱0', 'Booked revenue today', 'Confirmed bookings', 'bookings') +
+    kpi(s.pending || 0, 'Unpaid / to confirm', 'Reservations waiting', 'bookings') + kpi(s.active_members || 0, 'Active members', (s.requests || 0) + ' asking to join', 'td_members') + kpi(s.new_week || 0, 'New customers', 'This week', 'pm_customers') + kpi(s.topups || 0, 'Wallet top-ups to review', '', 'credits') + kpi(s.groups || 0, 'Match requests', 'Group Play waiting', 'groups') + '</div>' +
+    '<div class="pm-card"><div class="pm-ch"><b>Today</b><button class="btn pt-ghost b-sm" data-act="stafftab" data-v="sheet">Open schedule →</button></div>' + await stToday() + '</div>';
+}
+
+/* Schedule: courts as columns, time as rows, colour by event type */
+async function pmSchedule() {
+  const d = S.sheetDate || manilaToday(); const T = manilaToday();
+  const [cs, sess, bk] = await Promise.all([courts(), sessionsBetween(d, d, false), sb.from('uzu_bookings').select('*').eq('date', d).in('status', ['confirmed', 'pending']).order('created_at')]);
+  const B = bk.data || []; const pm = await profilesFor(B.map(b => b.user_id));
+  const H0 = 7 * 60, H1 = 22 * 60, PX = 30; const top = t => (mins(t) - H0) / 30 * PX;
+  const kindOf = s => /football|warrior/i.test(s.title) || s.sport === 'football' ? ['Football', 'ev-foot'] : /class|clinic|academy|kids|coach/i.test(s.title) ? ['Class', 'ev-class'] : /americano|mexicano|mixed|tournament|masters|league/i.test(s.title) ? ['Open match', 'ev-match'] : ['Activity', 'ev-act'];
+  const cols = cs.map(c => {
+    const evs = [];
+    sess.filter(s => (s.court_ids || []).includes(c.id)).forEach(s => { const k = kindOf(s); const ppl = B.filter(b => b.session_id === s.id).map(b => nick(b, pm)); const unpaid = B.some(b => b.session_id === s.id && b.status === 'pending');
+      evs.push('<a href="#s/' + s.id + '" class="pm-ev ' + k[1] + '" data-s="' + esc((s.title + ' ' + ppl.join(' ')).toLowerCase()) + '" style="top:' + top(s.start_time) + 'px;height:' + Math.max(PX, top(s.end_time) - top(s.start_time)) + 'px"><b>' + esc(s.title) + '</b><span>' + esc(range(s.start_time, s.end_time)) + ' · ' + s.booked + '/' + s.capacity + '</span>' + (unpaid ? '<em class="chip-red">Unpaid</em>' : '') + '<small>' + esc(ppl.slice(0, 6).join(', ')) + (ppl.length > 6 ? ' +' + (ppl.length - 6) : '') + '</small></a>'); });
+    B.filter(b => b.kind === 'court' && b.court_id === c.id).forEach(b => { const n = who0(b, pm);
+      evs.push('<div class="pm-ev ev-book' + (b.status === 'pending' ? ' unpaid' : '') + '" data-s="' + esc(n.toLowerCase()) + '" style="top:' + top(b.start_time) + 'px;height:' + Math.max(PX, top(b.end_time) - top(b.start_time)) + 'px" title="' + esc(n + ' · ' + range(b.start_time, b.end_time) + (b.amount ? ' · ' + peso(b.amount) : '') + (b.notes ? ' · ' + b.notes : '')) + '"><b>' + esc(n) + '</b><span>' + esc(range(b.start_time, b.end_time)) + (b.amount ? ' · ' + esc(peso(b.amount)) : '') + '</span>' + (b.status === 'pending' ? '<em class="chip-red">Unpaid</em>' : '') + (b.notes ? '<i class="note-dot" title="Has a note"></i>' : '') + '</div>'); });
+    const slots = []; for (let m = H0; m < H1; m += 30) { const t = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); slots.push('<button class="pm-slot" data-act="ptslot" data-cid="' + c.id + '" data-court="' + esc(c.name) + '" data-d="' + d + '" data-t="' + t + '" aria-label="Book ' + esc(c.name) + ' at ' + t + '"></button>'); }
+    return '<div class="pm-col"><div class="pm-colh">' + esc(c.name) + '</div><div class="pm-colb" style="height:' + ((H1 - H0) / 30 * PX) + 'px">' + slots.join('') + evs.join('') + '</div></div>';
+  }).join('');
+  const hours = []; for (let m = H0; m < H1; m += 60) hours.push('<div style="height:' + (PX * 2) + 'px">' + fmtT(String(m / 60).padStart(2, '0') + ':00').replace(':00 ', ' ') + '</div>');
+  const nowLine = d === T && manilaNowMins() >= H0 && manilaNowMins() < H1 ? '<div class="pm-now" style="top:' + ((manilaNowMins() - H0) / 30 * PX + 34) + 'px"></div>' : '';
+  return '<div class="pm-tools"><button class="btn pt-ghost b-sm" data-act="ptday" data-v="-1">‹</button><button class="btn ' + (d === T ? 'pt-btn' : 'pt-ghost') + ' b-sm" data-act="ptday" data-v="today">Today</button><button class="btn pt-ghost b-sm" data-act="ptday" data-v="1">›</button><b class="pm-date">' + esc(fmtDay(d)) + '</b>' +
+    '<input class="inp pm-search" id="pt-q" placeholder="Search player name…" value="' + esc(S.ptQ || '') + '"></div>' +
+    '<div class="pm-legend"><span class="ev-book">Booking</span><span class="ev-match">Open match / Americano</span><span class="ev-class">Class / academy</span><span class="ev-foot">Football</span><span class="ev-act">Activity</span><span class="chip-red">Unpaid</span></div>' +
+    '<div class="pm-grid-wrap"><div class="pm-grid"><div class="pm-hours"><div class="pm-colh"></div>' + hours.join('') + '</div>' + cols + nowLine + '</div></div>' +
+    '<p class="small muted" style="margin-top:8px">Tap an empty slot to create a booking (90 minutes by default, like Playtomic). Tap an activity to see who’s in.</p>';
+}
+
+async function pmCustomers() {
+  const d = await peopleData(); const q = (S.pmQ || '').toLowerCase();
+  const rows = d.accounts.map(p => { const st = tdStatus(p); return '<tr class="click" data-act="mmanage" data-id="' + p.id + '" data-s="' + esc([p.full_name, p.nickname, p.email, p.phone].join(' ').toLowerCase()) + '"' + (q && ![p.full_name, p.nickname, p.email, p.phone].join(' ').toLowerCase().includes(q) ? ' style="display:none"' : '') + '><td><div class="pm-who">' + avatar({ id: p.id, name: p.full_name || p.email }, 30) + '<div><b>' + esc(p.full_name || '—') + '</b><small>' + esc(p.nickname ? '“' + p.nickname + '”' : 'App user') + '</small></div></div></td><td class="small">' + esc(p.phone || '—') + '</td><td class="small">' + esc(p.email || '') + '</td><td>' + (p.active || p.is_member || p.family_of ? '<span class="pm-pill ' + st[1] + '">' + esc(tdLevel(p)) + '</span>' : '<span class="pm-pill">Standard</span>') + (p.is_staff ? ' <span class="pm-pill">Staff</span>' : '') + '</td><td>' + (+p.credits > 0 ? '<b>' + esc(peso(p.credits)) + '</b>' : '<span class="muted">₱0</span>') + '</td><td>' + (p.bookings || 0) + '</td><td class="small">' + (p.last_date ? esc(fmtShort(p.last_date)) : '—') + '</td></tr>'; })
+    .concat(d.guests.map(g => '<tr class="click" data-act="mguest" data-v="' + esc(g.key) + '" data-s="' + esc([g.name, g.email, g.phone].join(' ').toLowerCase()) + '"><td><div class="pm-who">' + avatar({ id: g.key, name: g.name || '?' }, 30) + '<div><b>' + esc(g.name || '—') + '</b><small>Club-only customer</small></div></div></td><td class="small">' + esc(g.phone || '—') + '</td><td class="small">' + esc(g.email || '') + '</td><td><span class="pm-pill">Guest</span></td><td><span class="muted">—</span></td><td>' + g.bookings + '</td><td class="small">' + esc(fmtShort(g.last_date)) + '</td></tr>'));
+  return '<div class="pm-tools"><input class="inp pm-search" id="pm-q" placeholder="Search by name, email or phone" value="' + esc(S.pmQ || '') + '"><span class="small muted">' + d.accounts.length + ' app users · ' + d.guests.length + ' club-only</span><span style="flex:1"></span><button class="btn pt-ghost b-sm" data-act="pmexport">⤓ Export list (CSV)</button></div>' +
+    '<div class="pm-card scroll"><table class="pm-tbl"><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Category & membership</th><th>Wallet</th><th>Bookings</th><th>Last booking</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' +
+    '<p class="small muted">Open a customer to see their reservations, wallet, membership and to top up credits. “Club-only” customers were booked by staff or came from the WhatsApp lists and have no account yet.</p>';
+}
+
+/* ---------- TidyHQ-style member admin ---------- */
+async function tdContacts() {
+  const d = await peopleData(); const F = S.tdF || 'all'; const q = (S.tdQ || '').toLowerCase();
+  const tests = { all: () => true, active: p => tdStatus(p)[0] === 'Active' || tdStatus(p)[0] === 'Expiring', expiring: p => tdStatus(p)[0] === 'Expiring', expired: p => tdStatus(p)[0] === 'Expired', partial: p => tdStatus(p)[0] === 'Partial', non: p => !p.active && !p.is_member && !p.family_of, staff: p => p.is_staff, wallet: p => +p.credits > 0, family: p => !!p.family_of };
+  const L = d.accounts.filter(tests[F] || tests.all);
+  const opt = (k, l) => '<option value="' + k + '"' + (F === k ? ' selected' : '') + '>' + l + ' (' + d.accounts.filter(tests[k]).length + ')</option>';
+  return '<div class="td-bar"><input class="inp td-search" id="td-q" placeholder="Search contacts" value="' + esc(S.tdQ || '') + '"><label class="td-filter">⏷ Filter <select id="td-fs">' + opt('all', 'All contacts') + opt('active', 'Membership · Active') + opt('expiring', 'Membership · Expiring in 30 days') + opt('expired', 'Membership · Expired') + opt('partial', 'Membership · Partial (payment due)') + opt('non', 'Non-members') + opt('family', 'Group · Families') + opt('wallet', 'Group · Wallet holders') + opt('staff', 'Group · Staff') + '</select></label><span style="flex:1"></span>' +
+    '<div class="td-actions"><button class="btn td-ghost b-sm" data-act="tdmail">✉ Email selected</button><button class="btn td-ghost b-sm" data-act="tdexport">⤓ Export all</button></div></div>' +
+    '<div class="td-card scroll"><table class="td-tbl"><thead><tr><th><input type="checkbox" data-act="tdall" aria-label="Select all"></th><th>Name</th><th>Email</th><th>Phone</th><th>Membership level</th><th>Status</th><th>Expiry</th><th>Groups</th></tr></thead><tbody>' +
+    L.map(p => { const st = tdStatus(p), s = [p.full_name, p.nickname, p.email, p.phone].join(' ').toLowerCase(); return '<tr data-s="' + esc(s) + '"' + (q && !s.includes(q) ? ' style="display:none"' : '') + '><td><input type="checkbox" class="td-chk" data-email="' + esc(p.email || '') + '"></td><td><a href="#" class="td-name" data-act="mmanage" data-id="' + p.id + '">' + esc(p.full_name || p.email) + '</a>' + (p.nickname ? ' <span class="small muted">(' + esc(p.nickname) + ')</span>' : '') + '</td><td class="small">' + esc(p.email || '') + '</td><td class="small">' + esc(p.phone || '') + '</td><td>' + esc(tdLevel(p)) + '</td><td>' + (st[1] ? '<span class="td-st ' + st[1] + '">' + st[0] + '</span>' : '<span class="muted">—</span>') + '</td><td class="small">' + (p.member_until ? esc(fmtShort(p.member_until)) : '—') + '</td><td class="small">' + tdGroupsOf(p).map(esc).join(', ') + '</td></tr>'; }).join('') +
+    '</tbody></table>' + (L.length ? '' : '<div class="muted small" style="padding:12px">No contacts match this filter.</div>') + '</div><p class="small muted">' + L.length + ' of ' + d.accounts.length + ' contacts. Guests without an account are under Playtomic Manager → Customers.</p>';
+}
+async function tdMemberships() {
+  const d = await peopleData(); const A = d.accounts; const c = k => A.filter(p => tdStatus(p)[0] === k);
+  const lv = {}; A.filter(p => p.active || p.is_member || p.family_of).forEach(p => { const k = tdLevel(p).replace(/ \(.*\)$/, ''); const o = lv[k] || (lv[k] = { a: 0, x: 0, p: 0 }); const s = tdStatus(p)[0]; if (s === 'Active' || s === 'Expiring') o.a++; else if (s === 'Expired') o.x++; else if (s === 'Partial') o.p++; });
+  const box = (k, n, cls, l) => '<button class="td-sum ' + cls + '" data-act="tdf" data-v="' + k + '"><b>' + n + '</b><span>' + l + '</span></button>';
+  const soon = A.filter(p => tdStatus(p)[0] === 'Expiring' || tdStatus(p)[0] === 'Partial').sort((a, b) => String(a.member_until).localeCompare(String(b.member_until)));
+  return '<div class="td-sums">' + box('active', c('Active').length + c('Expiring').length, 'td-active', 'Active') + box('expiring', c('Expiring').length, 'td-expiring', 'Expiring this month') + box('expired', c('Expired').length, 'td-expired', 'Expired / lapsed') + box('partial', c('Partial').length, 'td-partial', 'Partial · payment to review') + '</div>' +
+    '<div class="td-card"><div class="td-h">Membership levels</div><table class="td-tbl"><thead><tr><th>Level</th><th>Active</th><th>Expired</th><th>Partial</th></tr></thead><tbody>' + (Object.keys(lv).length ? Object.entries(lv).map(([k, o]) => '<tr><td><b>' + esc(k) + '</b></td><td>' + o.a + '</td><td>' + o.x + '</td><td>' + o.p + '</td></tr>').join('') : '<tr><td colspan="4" class="muted">No members yet.</td></tr>') + '</tbody></table></div>' +
+    '<div class="td-card"><div class="td-h">Needs attention · renewals & payments</div>' + (soon.length ? '<table class="td-tbl"><tbody>' + soon.map(p => '<tr><td><a href="#" class="td-name" data-act="mmanage" data-id="' + p.id + '">' + esc(p.full_name || p.email) + '</a></td><td>' + esc(tdLevel(p)) + '</td><td><span class="td-st ' + tdStatus(p)[1] + '">' + tdStatus(p)[0] + '</span></td><td class="small">' + (p.member_until ? 'Expires ' + esc(fmtShort(p.member_until)) : p.to_review ? 'Payment proof to review' : 'Asked to join') + '</td><td><button class="btn td-btn b-sm" data-act="mmanage" data-id="' + p.id + '">' + (p.to_review || p.membership_requested ? 'Review' : 'Renew') + '</button></td></tr>').join('') + '</tbody></table>' : '<div class="muted small">Nothing due — all memberships are up to date.</div>') + '</div>';
+}
+async function tdGroups() {
+  const d = await peopleData(); const A = d.accounts;
+  const G = [['active', 'Members', 'Everyone with an active membership', A.filter(p => p.active).length], ['expired', 'Expired members', 'Lapsed — send a rejoin reminder', A.filter(p => tdStatus(p)[0] === 'Expired').length], ['partial', 'Partial members', 'Membership started, payment to review', A.filter(p => tdStatus(p)[0] === 'Partial').length], ['non', 'Registrants', 'Have an account, not a member', A.filter(p => !p.active && !p.is_member && !p.family_of).length], ['family', 'Families', 'Linked household members', A.filter(p => p.family_of).length], ['wallet', 'Wallet holders', 'Have credits to spend', A.filter(p => +p.credits > 0).length], ['staff', 'Staff', 'UZU team accounts', A.filter(p => p.is_staff).length]];
+  return '<p class="small muted" style="margin-top:0">Smart groups update automatically, like in TidyHQ. Open one to email or export it.</p><div class="td-groups">' + G.map(g => '<button class="td-group" data-act="tdf" data-v="' + g[0] + '"><b>' + esc(g[1]) + '</b><span>' + esc(g[2]) + '</span><em>' + g[3] + ' contacts</em></button>').join('') + '</div>';
+}
+
+/* ---------- PLAYER: Playtomic-style club app ---------- */
+const PT_TABS = [['', 'Home', '⌂'], ['courts', 'Book', '◫'], ['play', 'Open matches', '⚇'], ['schedule', 'Academy', '✎'], ['wallet', 'Wallet', '◎']];
+const _renderNav = renderNav;
+renderNav = function () {
+  _renderNav();
+  if (S.skin !== 'pt') { const l = $('links'); if (l && !l.querySelector('.skintog')) l.insertAdjacentHTML('beforeend', skinToggle('nav')); return; }
+  if (S.staff) { $('nav').innerHTML = ''; return; }
+  const r = S.route === 'home' ? '' : S.route;
+  const meName = S.user ? ((S.profile && (S.profile.nickname || (S.profile.full_name || '').split(' ')[0])) || 'Me') : '';
+  const staffbars = [...$('nav').querySelectorAll('.staffbar')].map(e => e.outerHTML).join('');
+  $('nav').innerHTML = '<div class="pt-nav"><div class="pt-wrap"><a href="#" class="pt-brand"><span class="pt-logo">U</span><span><b>UZU Club</b><small>El Nido, Palawan</small></span></a><span style="flex:1"></span>' + skinToggle('nav') +
+    (S.user ? '<a href="#account" class="pt-me">' + avatar({ id: S.user.id, name: meName }, 30) + '<span>' + esc(meName) + '</span></a>' + (S.isStaff ? '<button class="btn pt-ghost b-sm" data-act="mode" data-v="staff">Manager</button>' : '') : '<a href="#signin" class="btn pt-btn b-sm">Log in</a>') + '</div></div>' +
+    '<div class="pt-tabs"><div class="pt-wrap">' + PT_TABS.map(t => '<a href="#' + t[0] + '" class="' + (r === t[0] ? 'on' : '') + '">' + t[1] + '</a>').join('') + '<a href="#news" class="' + (r === 'news' ? 'on' : '') + '">Club news</a><a href="#results" class="' + (r === 'results' ? 'on' : '') + '">Rankings</a></div></div>' + staffbars +
+    '<nav class="pt-bottom">' + PT_TABS.slice(0, 4).map(t => '<a href="#' + t[0] + '" class="' + (r === t[0] ? 'on' : '') + '"><i>' + t[2] + '</i>' + t[1].replace('Open matches', 'Matches') + '</a>').join('') + '<a href="#' + (S.user ? 'account' : 'signin') + '" class="' + (r === 'account' ? 'on' : '') + '"><i>☺</i>Profile</a></nav>';
+};
+const _viewHome = viewHome;
+viewHome = async function () {
+  if (S.skin !== 'pt') return _viewHome();
+  const T = manilaToday(); const sess = (await sessionsBetween(T, addDays(T, 7), false)).filter(s => s.status !== 'cancelled' && !(s.date === T && mins(s.end_time) <= manilaNowMins()));
+  const isMatch = s => /americano|mexicano|mixed|tournament|masters|league|open/i.test(s.title), isClass = s => /class|clinic|academy|kids|coach|football|warrior/i.test(s.title);
+  const card = s => { const left = s.capacity - s.booked, shown = Math.min(s.capacity, 4), filled = Math.min(s.booked, shown);
+    return '<a class="pt-match" href="#s/' + s.id + '"><div class="pt-mh"><span>' + esc(fmtShort(s.date)) + ' · ' + esc(fmtT(s.start_time)) + '</span><em>' + (isMatch(s) ? 'Competitive' : 'Friendly') + '</em></div><b>' + esc(s.title) + '</b>' +
+      '<div class="pt-lv">' + ((s.levels || []).length ? (s.levels || []).map(l => '<span>' + esc(l) + '</span>').join('') : '<span>All levels</span>') + '</div>' +
+      '<div class="pt-slots">' + Array.from({ length: shown }, (_, i) => i < filled ? '<i class="f">✓</i>' : '<i>+</i>').join('') + (s.capacity > 4 ? '<small>' + s.booked + '/' + s.capacity + ' players</small>' : '') + '</div>' +
+      '<div class="pt-mf"><span>UZU Club · ' + esc(range(s.start_time, s.end_time)) + '</span><b>' + (s.price_regular != null ? esc(peso(s.price_regular)) : '') + '</b></div>' + (left <= 0 ? '<div class="pt-full">Full · join waitlist</div>' : '') + '</a>'; };
+  const M = sess.filter(isMatch), C = sess.filter(s => !isMatch(s) && isClass(s)), O = sess.filter(s => !isMatch(s) && !isClass(s));
+  const row = (title, list, href) => list.length ? '<div class="pt-sech"><h3>' + title + '</h3><a href="#' + href + '">See all</a></div><div class="pt-hscroll">' + list.slice(0, 10).map(card).join('') + '</div>' : '';
+  return '<div class="pt-page"><div class="pt-wrap"><div class="pt-club"><div class="pt-cover" style="background-image:url(' + ph(PHOTOS.home, 1500) + ')"></div><div class="pt-ci"><span class="pt-logo big">U</span><div><h1>UZU Club</h1><div class="muted">Taytay–El Nido National Highway, Villa Libertad · Open daily 7:00–22:00</div><div class="pt-amen"><span>3 covered padel courts</span><span>Real-grass football</span><span>Sauna & ice bath</span><span>Bistro & bar</span><span>Showers & lockers</span></div></div></div></div>' +
+    '<div class="pt-big"><a href="#courts" class="pt-bigc"><i>◫</i><b>Book a court</b><span>If you already know who you’re playing with</span></a><a href="#play" class="pt-bigc alt"><i>⚇</i><b>Play an open match</b><span>Find players at your level</span></a></div>' +
+    row('Open matches & Americanos', M, 'schedule') + row('Academy · classes & clinics', C, 'schedule') + row('Activities', O, 'schedule') +
+    '<div class="pt-sech"><h3>Club info</h3><a href="#visit">Directions</a></div><div class="pt-info"><div><b>Phone / WhatsApp</b><span>+63 917 125 5048</span></div><div><b>Email</b><span>info@uzuclub.com</span></div><div><b>Hours</b><span>Every day, 7:00 AM – 10:00 PM</span></div><div><b>Explore</b><span><a href="#padel">Padel</a> · <a href="#football">Football</a> · <a href="#recovery">Recovery</a> · <a href="#bistro">Bistro & Bar</a></span></div></div>' +
+    '</div></div>';
+};
+/* wrap the other player pages in the club tab frame */
+['viewCourts', 'viewPlay', 'viewSchedule', 'viewWallet', 'viewAccount', 'viewNews', 'viewResults', 'viewOne', 'viewFriends'].forEach(n => {
+  const f = { viewCourts, viewPlay, viewSchedule, viewWallet, viewAccount, viewNews, viewResults, viewOne, viewFriends }[n];
+  const w = async function () { const h = await f(); return S.skin === 'pt' && !S.staff ? '<div class="pt-page pt-inner">' + h + '</div>' : h; };
+  if (n === 'viewCourts') viewCourts = w; else if (n === 'viewPlay') viewPlay = w; else if (n === 'viewSchedule') viewSchedule = w; else if (n === 'viewWallet') viewWallet = w; else if (n === 'viewAccount') viewAccount = w; else if (n === 'viewNews') viewNews = w; else if (n === 'viewResults') viewResults = w; else if (n === 'viewOne') viewOne = w; else viewFriends = w;
+});
 
 /* ---------- boot ---------- */
 (async () => {
