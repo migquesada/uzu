@@ -405,11 +405,8 @@ details summary{cursor:pointer;color:var(--green);font-weight:700;margin-top:6px
 .skintog button.on{background:#fff;color:#0b1e35;opacity:1}
 .links .skintog{margin-left:6px}.nav .skintog .lg{display:none}
 body.skin-pt{background:#f3f5f9;color:#0b1e35;--ptb:#2753f5;--ptn:#0b1e35;--ptl:#e6ebf3;--tdg:#14a07c}
-body.skin-pt .skintog{background:#eef1f7;color:#0b1e35}
-body.skin-pt .skintog button.on{background:#0b1e35;color:#fff}
 body.skin-pt .skintog.dark{background:rgba(255,255,255,.1);color:#fff;display:flex;margin-bottom:8px}.skintog.dark button{flex:1;padding:6px 4px}.btn.pt-btn,.pt-nav .btn{white-space:nowrap}.pm-col{flex:1 0 180px}
 body.skin-pt .skintog.dark button.on{background:#fff;color:#0b1e35}
-body.skin-pt footer,body.skin-pt .foot{display:none}
 .pt-btn{background:var(--ptb)!important;color:#fff!important;border:0!important;border-radius:10px!important;font-weight:700}
 .pt-ghost{background:#fff!important;color:var(--ptn)!important;border:1px solid #d6dce8!important;border-radius:10px!important}
 .td-btn{background:var(--tdg)!important;color:#fff!important;border:0!important;border-radius:6px!important;font-weight:600}
@@ -424,7 +421,7 @@ body.skin-pt footer,body.skin-pt .foot{display:none}
 .pt-logo{width:34px;height:34px;border-radius:10px;background:var(--ptn);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
 .pt-logo.big{width:64px;height:64px;border-radius:16px;font-size:28px;border:4px solid #fff;margin-top:-36px;flex:none}
 .pt-me{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600}
-.pt-tabs{background:#fff;border-bottom:1px solid var(--ptl);position:sticky;top:60px;z-index:29}
+.pt-tabs{background:#fff;border-bottom:1px solid var(--ptl);position:sticky;top:62px;z-index:19}
 .pt-tabs .pt-wrap{overflow-x:auto;gap:4px;scrollbar-width:none}
 .pt-tabs a{padding:13px 12px 11px;text-decoration:none;font-weight:600;color:#5f6b80;border-bottom:3px solid transparent;white-space:nowrap}
 .pt-tabs a.on{color:var(--ptn);border-color:var(--ptb)}
@@ -462,8 +459,8 @@ body.skin-pt .pt-inner .seg button.on,body.skin-pt .pt-inner .chips2 button.on{b
 body.skin-pt .pt-inner h2,body.skin-pt .pt-inner h1{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.01em}
 body.skin-pt .pt-inner .hero,body.skin-pt .pt-inner .x-hero{border-radius:16px}
 /* manager shell */
-body.skin-pt .pm-shell{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
-.pm-side{background:#0b1e35;color:#c9d3e3;padding:14px 10px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+body.skin-pt .pm-shell{display:grid;grid-template-columns:236px 1fr;min-height:calc(100vh - 62px)}
+.pm-side{background:#0b1e35;color:#c9d3e3;padding:14px 10px;position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto;display:flex;flex-direction:column}
 .pm-club{display:flex;gap:10px;align-items:center;padding:6px 8px 14px;color:#fff}.pm-club small{display:block;color:#8b98ad;font-size:11px}
 .pm-dot{width:34px;height:34px;border-radius:10px;background:#2753f5;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
 .pm-sec{font-size:10px;letter-spacing:.12em;font-weight:700;color:#7f8ca3;padding:14px 10px 6px}
@@ -475,7 +472,7 @@ body.skin-pt .pm-shell{display:grid;grid-template-columns:236px 1fr;min-height:1
 .pm-item em{margin-left:auto;background:#f04438;color:#fff;font-style:normal;font-size:11px;border-radius:999px;padding:0 7px}
 .pm-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}.pm-foot small{display:block;color:#7f8ca3;padding:6px 10px;font-size:11px;word-break:break-all}
 .pm-main{min-width:0;background:#f3f5f9}
-.pm-top{display:flex;align-items:center;gap:12px;padding:16px 24px;background:#fff;border-bottom:1px solid var(--ptl);position:sticky;top:0;z-index:5}
+.pm-top{display:flex;align-items:center;gap:12px;padding:16px 24px;background:#fff;border-bottom:1px solid var(--ptl)}
 .pm-top h2{margin:0;font:800 22px Inter,sans-serif}.pm-crumb{font-size:12px;color:#5f6b80;font-weight:600}
 .td .pm-crumb{color:#14a07c}
 .pm-acts{margin-left:auto}.pm-burger{display:none;border:0;background:#eef1f7;border-radius:8px;width:38px;height:38px}
@@ -547,8 +544,7 @@ body.skin-pt .pm-shell{display:grid;grid-template-columns:236px 1fr;min-height:1
 }
 @media (max-width:700px){
   .pt-nav .skintog{font-size:11px}.pt-nav .skintog button{padding:4px 8px}.pt-nav .skintog .lg{display:none}.pm-acts .btn{font-size:13px;padding:8px 12px}.pm-crumb{display:none}.pt-brand small{display:none}.pt-me span{display:none}
-  .pt-tabs{display:none}
-  .pt-bottom{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ptl);z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+  .pt-bottom{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ptl);z-index:40;padding-bottom:env(safe-area-inset-bottom)}
   .pt-bottom a{flex:1;text-align:center;text-decoration:none;font-size:11px;font-weight:600;color:#5f6b80;padding:7px 0}
   .pt-bottom a i{display:block;font-style:normal;font-size:19px;line-height:1.2}
   .pt-bottom a.on{color:var(--ptb)}
@@ -2230,7 +2226,7 @@ viewStaff = async function () {
   const side = PM_NAV.map(g => '<div class="pm-sec ' + g[1] + '">' + g[0] + '</div>' + g[2].map(i => '<button data-act="stafftab" data-v="' + i[0] + '" class="pm-item ' + g[1] + (S.staffTab === i[0] ? ' on' : '') + '"><i>' + i[1] + '</i>' + i[2] + (cnt[i[0]] ? '<em>' + cnt[i[0]] + '</em>' : '') + '</button>').join('')).join('');
   const legacy = { people: stPeople, today: stToday, bookings: stBookings, sessions: stSessions, weekly: stWeekly, courts: stCourts, groups: stGroups, news: stNews, results: stResults, credits: stCredits, extras: stExtras, emails: () => stEmails(S._st), team: () => stTeam(S._st) };
   const body = await (PM_FN[S.staffTab] || legacy[S.staffTab] || pmDash)();
-  return '<div class="pm-shell ' + sec[1] + '"><aside class="pm-side"><div class="pm-club"><span class="pm-dot">U</span><div><b>UZU Club</b><small>El Nido · Padel & football</small></div></div>' + side + '<div class="pm-foot">' + skinToggle('dark') + '<button class="pm-item" data-act="mode" data-v="player"><i>⇆</i>Player app view</button><button class="pm-item" data-act="signout"><i>⎋</i>Sign out</button><small>' + esc(S.user.email) + '</small></div></aside>' +
+  return '<div class="pm-shell ' + sec[1] + '"><aside class="pm-side"><div class="pm-club"><span class="pm-dot">U</span><div><b>UZU Club</b><small>El Nido · Padel & football</small></div></div>' + side + '</aside>' +
     '<main class="pm-main"><div class="pm-top"><button class="pm-burger" data-act="ptside" aria-label="Menu">☰</button><div><div class="pm-crumb">' + esc(sec[1] === 'td' ? 'TidyHQ · Members' : 'Playtomic Manager · Bookings') + '</div><h2>' + esc(cur[2]) + '</h2></div><div class="pm-acts">' +
     (sec[1] === 'td' ? '<button class="btn td-btn" data-act="invitenew" data-v="player">+ New Contact</button>' : '<button class="btn pt-btn" data-act="invitenew" data-v="player">+ New Customer</button>') + '</div></div><div class="pm-body">' + body + '</div></main></div>';
 };
@@ -2313,16 +2309,9 @@ const PT_TABS = [['', 'Home', '⌂'], ['courts', 'Book', '◫'], ['play', 'Open 
 const _renderNav = renderNav;
 renderNav = function () {
   _renderNav();
-  if (S.skin !== 'pt') { const l = $('links'); if (l && !l.querySelector('.skintog')) l.insertAdjacentHTML('beforeend', skinToggle('nav')); return; }
-  if (S.staff) { $('nav').innerHTML = ''; return; }
-  const r = S.route === 'home' ? '' : S.route;
-  const meName = S.user ? ((S.profile && (S.profile.nickname || (S.profile.full_name || '').split(' ')[0])) || 'Me') : '';
-  const staffbars = [...$('nav').querySelectorAll('.staffbar')].map(e => e.outerHTML).join('');
-  $('nav').innerHTML = '<div class="pt-nav"><div class="pt-wrap"><a href="#" class="pt-brand"><span class="pt-logo">U</span><span><b>UZU Club</b><small>El Nido, Palawan</small></span></a><span style="flex:1"></span>' + skinToggle('nav') +
-    (S.user ? '<a href="#account" class="pt-me">' + avatar({ id: S.user.id, name: meName }, 30) + '<span>' + esc(meName) + '</span></a>' + (S.isStaff ? '<button class="btn pt-ghost b-sm" data-act="mode" data-v="staff">Manager</button>' : '') : '<a href="#signin" class="btn pt-btn b-sm">Log in</a>') + '</div></div>' +
-    '<div class="pt-tabs"><div class="pt-wrap">' + PT_TABS.map(t => '<a href="#' + t[0] + '" class="' + (r === t[0] ? 'on' : '') + '">' + t[1] + '</a>').join('') + '<a href="#news" class="' + (r === 'news' ? 'on' : '') + '">Club news</a><a href="#results" class="' + (r === 'results' ? 'on' : '') + '">Rankings</a></div></div>' + staffbars +
-    '<nav class="pt-bottom">' + PT_TABS.slice(0, 4).map(t => '<a href="#' + t[0] + '" class="' + (r === t[0] ? 'on' : '') + '"><i>' + t[2] + '</i>' + t[1].replace('Open matches', 'Matches') + '</a>').join('') + '<a href="#' + (S.user ? 'account' : 'signin') + '" class="' + (r === 'account' ? 'on' : '') + '"><i>☺</i>Profile</a></nav>';
+  const l = $('links'); if (l && !l.querySelector('.skintog')) l.insertAdjacentHTML('beforeend', skinToggle('nav'));
 };
+const ptTabs = () => { const r = S.route === 'home' ? '' : S.route; return '<div class="pt-tabs"><div class="pt-wrap">' + PT_TABS.map(t => '<a href="#' + t[0] + '" class="' + (r === t[0] ? 'on' : '') + '">' + t[1] + '</a>').join('') + '<a href="#news" class="' + (r === 'news' ? 'on' : '') + '">Club news</a><a href="#results" class="' + (r === 'results' ? 'on' : '') + '">Rankings</a></div></div>'; };
 const _viewHome = viewHome;
 viewHome = async function () {
   if (S.skin !== 'pt') return _viewHome();
@@ -2335,7 +2324,7 @@ viewHome = async function () {
       '<div class="pt-mf"><span>UZU Club · ' + esc(range(s.start_time, s.end_time)) + '</span><b>' + (s.price_regular != null ? esc(peso(s.price_regular)) : '') + '</b></div>' + (left <= 0 ? '<div class="pt-full">Full · join waitlist</div>' : '') + '</a>'; };
   const M = sess.filter(isMatch), C = sess.filter(s => !isMatch(s) && isClass(s)), O = sess.filter(s => !isMatch(s) && !isClass(s));
   const row = (title, list, href) => list.length ? '<div class="pt-sech"><h3>' + title + '</h3><a href="#' + href + '">See all</a></div><div class="pt-hscroll">' + list.slice(0, 10).map(card).join('') + '</div>' : '';
-  return '<div class="pt-page"><div class="pt-wrap"><div class="pt-club"><div class="pt-cover" style="background-image:url(' + ph(PHOTOS.home, 1500) + ')"></div><div class="pt-ci"><span class="pt-logo big">U</span><div><h1>UZU Club</h1><div class="muted">Taytay–El Nido National Highway, Villa Libertad · Open daily 7:00–22:00</div><div class="pt-amen"><span>3 covered padel courts</span><span>Real-grass football</span><span>Sauna & ice bath</span><span>Bistro & bar</span><span>Showers & lockers</span></div></div></div></div>' +
+  return ptTabs() + '<div class="pt-page"><div class="pt-wrap"><div class="pt-club"><div class="pt-cover" style="background-image:url(' + ph(PHOTOS.home, 1500) + ')"></div><div class="pt-ci"><span class="pt-logo big">U</span><div><h1>UZU Club</h1><div class="muted">Taytay–El Nido National Highway, Villa Libertad · Open daily 7:00–22:00</div><div class="pt-amen"><span>3 covered padel courts</span><span>Real-grass football</span><span>Sauna & ice bath</span><span>Bistro & bar</span><span>Showers & lockers</span></div></div></div></div>' +
     '<div class="pt-big"><a href="#courts" class="pt-bigc"><i>◫</i><b>Book a court</b><span>If you already know who you’re playing with</span></a><a href="#play" class="pt-bigc alt"><i>⚇</i><b>Play an open match</b><span>Find players at your level</span></a></div>' +
     row('Open matches & Americanos', M, 'schedule') + row('Academy · classes & clinics', C, 'schedule') + row('Activities', O, 'schedule') +
     '<div class="pt-sech"><h3>Club info</h3><a href="#visit">Directions</a></div><div class="pt-info"><div><b>Phone / WhatsApp</b><span>+63 917 125 5048</span></div><div><b>Email</b><span>info@uzuclub.com</span></div><div><b>Hours</b><span>Every day, 7:00 AM – 10:00 PM</span></div><div><b>Explore</b><span><a href="#padel">Padel</a> · <a href="#football">Football</a> · <a href="#recovery">Recovery</a> · <a href="#bistro">Bistro & Bar</a></span></div></div>' +
@@ -2344,7 +2333,7 @@ viewHome = async function () {
 /* wrap the other player pages in the club tab frame */
 ['viewCourts', 'viewPlay', 'viewSchedule', 'viewWallet', 'viewAccount', 'viewNews', 'viewResults', 'viewOne', 'viewFriends'].forEach(n => {
   const f = { viewCourts, viewPlay, viewSchedule, viewWallet, viewAccount, viewNews, viewResults, viewOne, viewFriends }[n];
-  const w = async function () { const h = await f(); return S.skin === 'pt' && !S.staff ? '<div class="pt-page pt-inner">' + h + '</div>' : h; };
+  const w = async function () { const h = await f(); return S.skin === 'pt' && !S.staff ? ptTabs() + '<div class="pt-page pt-inner">' + h + '</div>' : h; };
   if (n === 'viewCourts') viewCourts = w; else if (n === 'viewPlay') viewPlay = w; else if (n === 'viewSchedule') viewSchedule = w; else if (n === 'viewWallet') viewWallet = w; else if (n === 'viewAccount') viewAccount = w; else if (n === 'viewNews') viewNews = w; else if (n === 'viewResults') viewResults = w; else if (n === 'viewOne') viewOne = w; else viewFriends = w;
 });
 
