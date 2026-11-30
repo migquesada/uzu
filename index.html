@@ -702,7 +702,7 @@ const VENUES = {
       { h: 'Court rental', u: 'per court, per hour', rows: [['Early bird', '7 AM – 5 PM', 1500, 1200], ['Prime time', '5 PM – 9 PM', 2000, 1600]] },
       { h: 'Coaching', u: 'per player, per session', note: 'Court rental is charged separately.', rows: [['1 player', '', 700, 560], ['2 players', '', 600, 480], ['3 players', '', 500, 400], ['4 players', '', 400, 320], ['5 players', '', 300, 240], ['Kids · 1 child', '', 500, 400]] },
       { h: 'Rentals', u: '', rows: [['Nox racket', '', 400, 320], ['Nox racket · kids', '', 350, 280], ['Regular racket', '', 200, 160], ['Regular racket · kids', '', 150, 120], ['Padel balls', 'per game', 450, 360], ['Towel', '', 100, 80]] }],
-    weekly: [['Mon', 'Kids Padel Academy', 'Ages 11–17 · 4–5 PM'], ['Tue', 'Kids Padel Academy', 'Ages 5–10 · 4–5 PM'], ['Wed', 'Ladies Americano', '3–5 PM'], ['Fri', 'Men’s Americano', '3–5 PM']],
+    weekly: [['Mon', 'Kids Padel Academy', 'Ages 11–16 · 4–5 PM'], ['Tue', 'Kids Padel Academy', 'Ages 5–10 · 4–5 PM'], ['Wed', 'Ladies Americano', '3–5 PM'], ['Fri', 'Men’s Americano', '3–5 PM']],
     rules: ['Proper padel sportswear on court', 'No racket throwing, rough play or aggressive behaviour', 'No equipment that could damage the court', 'Respect other players and leave the court clean'],
     gallery: PHOTOS.padel
   },
@@ -842,9 +842,9 @@ function podiumHTML(rows, full) {
   const groups = {}; rows.forEach(r => (groups[r.grp || 'Results'] = groups[r.grp || 'Results'] || []).push(r));
   return Object.keys(groups).map(g => { const L = groups[g].sort((a, b) => a.pos - b.pos), top = L.slice(0, 3);
     return '<div class="x-res"><div class="x-resh">' + esc(g) + (L[0] && L[0].fmt ? ' <span class="small muted">· ' + esc(L[0].fmt) + '</span>' : '') + '</div>' +
-      '<div class="x-pod">' + [top[1], top[0], top[2]].map((r, i) => r ? '<div class="p' + [2, 1, 3][i] + '"><span class="av">' + esc((r.name || '?').slice(0, 2).toUpperCase()) + '</span><b>' + esc(r.name) + '</b><small>' + r.pts + ' pts</small><i>' + [2, 1, 3][i] + '</i></div>' : '<div></div>').join('') + '</div>' +
-      (full ? '<table class="x-price x-rt"><thead><tr><th>#</th><th>Player</th><th>Pts</th><th>W-T-L</th><th>Diff</th></tr></thead><tbody>' + L.map(r => '<tr><td>' + r.pos + '</td><td>' + esc(r.name) + '</td><td>' + r.pts + '</td><td>' + r.w + '-' + r.t + '-' + r.l + '</td><td>' + (r.diff == null ? '' : (r.diff > 0 ? '+' : '') + r.diff) + '</td></tr>').join('') + '</tbody></table>'
-        : '<details><summary class="small">Full table (' + L.length + ' players)</summary><table class="x-price x-rt"><tbody>' + L.map(r => '<tr><td>' + r.pos + '</td><td>' + esc(r.name) + '</td><td>' + r.pts + '</td><td>' + r.w + '-' + r.t + '-' + r.l + '</td></tr>').join('') + '</tbody></table></details>') + '</div>'; }).join('');
+      '<div class="x-pod">' + [top[1], top[0], top[2]].map((r, i) => r ? '<div class="p' + [2, 1, 3][i] + '"><span class="av">' + esc((r.name || '?').slice(0, 2).toUpperCase()) + '</span><b>' + esc(r.name) + '</b><small>' + (r.avg != null ? (+r.avg).toFixed(1) + ' avg' : r.pts + ' pts') + '</small><i>' + [2, 1, 3][i] + '</i></div>' : '<div></div>').join('') + '</div>' +
+      (full ? '<table class="x-price x-rt"><thead><tr><th>#</th><th>Player</th><th>' + (L[0] && L[0].avg != null ? 'Avg' : 'Pts') + '</th><th>W-T-L</th><th>Diff</th></tr></thead><tbody>' + L.map(r => '<tr><td>' + r.pos + '</td><td>' + esc(r.name) + '</td><td>' + (r.avg != null ? (+r.avg).toFixed(1) : r.pts) + '</td><td>' + r.w + '-' + r.t + '-' + r.l + '</td><td>' + (r.diff == null ? '' : (r.diff > 0 ? '+' : '') + r.diff) + '</td></tr>').join('') + '</tbody></table>'
+        : '<details><summary class="small">Full table (' + L.length + ' players)</summary><table class="x-price x-rt"><tbody>' + L.map(r => '<tr><td>' + r.pos + '</td><td>' + esc(r.name) + '</td><td>' + (r.avg != null ? (+r.avg).toFixed(1) : r.pts) + '</td><td>' + r.w + '-' + r.t + '-' + r.l + '</td></tr>').join('') + '</tbody></table></details>') + '</div>'; }).join('');
 }
 function pollHTML(p) {
   const T = (S._tally || {})[p.id] || { counts: [], total: 0, mine: null }, closed = p.poll_closes && new Date(p.poll_closes) < new Date(), voted = T.mine != null;
@@ -921,9 +921,10 @@ async function stNews() {
 function parseResults(txt) {
   return txt.split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => {
     l = l.replace(/^\d+[.)]?\s+/, '');
-    const m = l.match(/^(.*?)\s+(\d+)\s*(?:pts?)?\s+(\d+)\s*[-–\s]\s*(\d+)\s*[-–\s]\s*(\d+)(?:\s+([+-−]?\d+))?\s*$/i) || l.match(/^(.*?)\s+(\d+)\s*$/);
+    const m = l.match(/^(.*?)\s+(\d+(?:[.,]\d+)?)\s*(?:pts?|avg)?\s+(\d+)\s*[-–\s]\s*(\d+)\s*[-–\s]\s*(\d+)(?:\s+([+-−]?\d+))?\s*$/i) || l.match(/^(.*?)\s+(\d+(?:[.,]\d+)?)\s*$/);
     if (!m) return { name: l, pts: 0, w: 0, t: 0, l: 0 };
-    return { name: m[1].trim(), pts: +m[2], w: +(m[3] || 0), t: +(m[4] || 0), l: +(m[5] || 0), diff: m[6] != null ? +String(m[6]).replace('−', '-') : null };
+    const v = +String(m[2]).replace(',', '.'), w = +(m[3] || 0), t = +(m[4] || 0), lo = +(m[5] || 0), isAvg = !Number.isInteger(v) || /avg/i.test(l);
+    return { name: m[1].trim(), pts: isAvg ? Math.round(v * (w + t + lo)) || v : v, avg: isAvg ? v : null, w, t, l: lo, diff: m[6] != null ? +String(m[6]).replace('−', '-') : null };
   }).filter(r => r.name);
 }
 async function stResults() {
@@ -2007,7 +2008,7 @@ document.addEventListener('change', ev => {
 document.addEventListener('change', ev => { if (ev.target.closest && ev.target.closest('#bk-who')) bkCalc(); });
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'su-pass') { const b = document.querySelector('[data-act="signin"],[data-act="signup"]'); if (b) b.click(); } if (ev.key === 'Escape') closeModal(); });
 document.addEventListener('click', ev => { const k = ev.target.closest('#pf-kind [data-v]'); if (k) setTimeout(() => { const w = $('pf-pollw'); if (w) w.style.display = k.dataset.v === 'poll' ? '' : 'none'; }, 0); });
-document.addEventListener('input', ev => { if (ev.target.id === 'rs-txt') { const r = parseResults(ev.target.value), pv = $('rs-prev'); if (pv) pv.innerHTML = r.length ? r.length + ' players read · top 3: ' + r.slice(0, 3).map(x => esc(x.name) + ' ' + x.pts).join(', ') : ''; } if (ev.target.id === 'fr-q') { clearTimeout(frTimer); const q = ev.target.value; frTimer = setTimeout(() => frSearch(q), 280); } });
+document.addEventListener('input', ev => { if (ev.target.id === 'rs-txt') { const r = parseResults(ev.target.value), pv = $('rs-prev'); if (pv) pv.innerHTML = r.length ? r.length + ' players read · top 3: ' + r.slice(0, 3).map(x => esc(x.name) + ' ' + (x.avg != null ? x.avg + ' avg' : x.pts)).join(', ') : ''; } if (ev.target.id === 'fr-q') { clearTimeout(frTimer); const q = ev.target.value; frTimer = setTimeout(() => frSearch(q), 280); } });
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
 
 /* ---------- boot ---------- */
