@@ -1710,7 +1710,7 @@ async function viewPay() {
 
 /* ---------- STAFF ---------- */
 const STAFF_MAIN = [['people', '👥', 'Players'], ['today', '📋', 'Today'], ['bookings', '📅', 'Bookings'], ['sheet', '🎾', 'Court sheet'], ['sessions', '🗓️', 'Sessions'], ['updates', '📣', 'Send update']];
-const STAFF_TABS = [['sheet', 'Court sheet'], ['people', 'Players'], ['today', 'Day sheet'], ['bookings', 'Bookings'], ['sessions', 'Sessions'], ['weekly', 'Weekly schedule'], ['courts', 'Courts'], ['groups', 'Group Play'], ['updates', 'Send update'], ['news', 'Club board'], ['results', 'Results'], ['credits', 'Credits'], ['extras', 'Trainers & rentals'], ['emails', 'Emails'], ['team', 'Staff']];
+const STAFF_TABS = [['sheet', 'Court sheet'], ['people', 'Players'], ['today', 'Day sheet'], ['bookings', 'Bookings'], ['sessions', 'Sessions'], ['weekly', 'Weekly schedule'], ['courts', 'Courts'], ['playtomic', 'Playtomic slots'], ['groups', 'Group Play'], ['updates', 'Send update'], ['news', 'Club board'], ['results', 'Results'], ['credits', 'Credits'], ['extras', 'Trainers & rentals'], ['emails', 'Emails'], ['team', 'Staff']];
 async function viewStaff() {
   if (!S.user) { S.after = 'staff'; return viewSignin(); }
   if (!S.staff) return '<section class="sec"><div class="wrap"><div class="card">This area is for UZU staff. Ask a manager to add your account.</div></div></section>';
@@ -1720,7 +1720,7 @@ async function viewStaff() {
     (() => { const cnt = { bookings: s.pending, people: (s.to_review || 0) + (s.requests || 0), groups: s.groups, credits: s.topups }, b = k => cnt[k] ? '<span class="nbadge">' + cnt[k] + '</span>' : '';
       return '<div class="stiles">' + STAFF_MAIN.map(t => '<button data-act="stafftab" data-v="' + t[0] + '" class="' + (S.staffTab === t[0] ? 'on' : '') + '"><span class="ic">' + t[1] + '</span>' + t[2] + b(t[0]) + '</button>').join('') + '</div>' +
         '<div class="smore"><span>MORE</span>' + STAFF_TABS.filter(t => !STAFF_MAIN.some(m => m[0] === t[0])).map(t => '<button data-act="stafftab" data-v="' + t[0] + '" class="' + (S.staffTab === t[0] ? 'on' : '') + '">' + (t[0] === 'team' ? 'Staff team' : t[1]) + (cnt[t[0]] ? ' (' + cnt[t[0]] + ')' : '') + '</button>').join('') + '</div>'; })() + staffBrief(al || {}, s) + '<div id="stafftab">';
-  const fn = { updates: stUpdates, news: stNews, results: stResults, sheet: stSheet, today: stToday, bookings: stBookings, sessions: stSessions, weekly: stWeekly, courts: stCourts, groups: stGroups, credits: stCredits, extras: stExtras, people: stPeople, members: stPeople, emails: () => stEmails(s), team: () => stTeam(s) }[S.staffTab];
+  const fn = { updates: stUpdates, news: stNews, results: stResults, sheet: stSheet, today: stToday, bookings: stBookings, sessions: stSessions, weekly: stWeekly, courts: stCourts, playtomic: stPlaytomic, groups: stGroups, credits: stCredits, extras: stExtras, people: stPeople, members: stPeople, emails: () => stEmails(s), team: () => stTeam(s) }[S.staffTab];
   h += await fn();
   return h + '</div></div></section>';
 }
@@ -1801,6 +1801,20 @@ async function stWeekly() {
   const [{ data }, cs] = await Promise.all([sb.from('uzu_programs').select('*').order('sort'), courts()]);
   const row = p => '<div class="card" style="margin-bottom:10px" data-prog="' + esc(p.id || '') + '"><div class="prog"><input class="mini" data-f="title" value="' + esc(p.title || '') + '" placeholder="Title"><select class="mini" data-f="dow">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<option value="' + d + '"' + (d === p.dow ? ' selected' : '') + '>' + DOW[d] + '</option>').join('') + '</select><input class="mini" type="time" data-f="start_time" value="' + esc(p.start_time || '') + '"><input class="mini" type="time" data-f="end_time" value="' + esc(p.end_time || '') + '"><input class="mini" data-f="audience" value="' + esc(p.audience || '') + '" placeholder="Who it’s for"><select class="mini" data-f="sport"><option value="padel"' + (p.sport === 'padel' ? ' selected' : '') + '>Padel</option><option value="football"' + (p.sport === 'football' ? ' selected' : '') + '>Football</option></select><input class="mini" data-f="capacity" inputmode="numeric" value="' + esc(p.capacity || '') + '" placeholder="Capacity"><input class="mini" data-f="price_regular" inputmode="numeric" value="' + esc(p.price_regular == null ? '' : p.price_regular) + '" placeholder="Price ₱"><input class="mini" data-f="price_member" inputmode="numeric" value="' + esc(p.price_member == null ? '' : p.price_member) + '" placeholder="Member ₱"><input class="mini" data-f="description" value="' + esc(p.description || '') + '" placeholder="Description" style="grid-column:span 3"></div><div class="row wrapx small" style="margin-top:8px">' + cs.map(c => '<label class="row" style="gap:5px"><input type="checkbox" data-court value="' + c.id + '"' + ((p.court_ids || []).includes(c.id) ? ' checked' : '') + '>' + esc(c.name) + '</label>').join('') + '<label class="row" style="gap:5px;margin-left:auto"><input type="checkbox" data-f="active"' + (p.active !== false ? ' checked' : '') + '>Active</label><button class="btn b-green b-sm" data-act="saveprog">Save</button></div></div>';
   return '<p class="muted small">This is the repeating weekly timetable shown on the home page. Changes apply to sessions created from now on; already-listed dates can be edited in the Sessions tab.</p>' + (data || []).map(row).join('') + '<div class="muted small" style="margin:14px 0 6px"><b>Add a weekly slot</b></div>' + row({ dow: 1, sport: 'padel', capacity: 12, active: true, court_ids: [] });
+}
+const PT_DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+async function stPlaytomic() {
+  const [r, cs] = await Promise.all([sb.rpc('uzu_staff_playtomic'), courts()]); if (r.error) throw r.error;
+  const L = r.data || [], pad = cs.filter(c => c.sport === 'padel'), times = []; for (let m = 7 * 60; m <= 22 * 60; m += 30) times.push(tstr(m));
+  const opt = (v, sel) => '<option value="' + v + '"' + (v === sel ? ' selected' : '') + '>' + esc(fmtT(v)) + '</option>';
+  return '<div class="grid g2" style="align-items:start"><div class="card"><b>Hold a slot for Playtomic</b><p class="small muted" style="margin:4px 0 12px">Held slots show as “Playtomic” and can’t be booked on the UZU site. Players book them in the Playtomic app.</p>' +
+    '<label class="field"><span>COURT</span><select class="inp" id="pt-court">' + pad.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('') + '</select></label>' +
+    '<div class="field"><span>HOW OFTEN</span><div class="seg" id="pt-rep"><button data-act="ptrep" data-v="week" class="on">Every week</button><button data-act="ptrep" data-v="once">One date</button></div></div>' +
+    '<label class="field" id="pt-dowf"><span>DAY</span><select class="inp" id="pt-dow">' + PT_DOW.map((d, i) => '<option value="' + i + '">Every ' + d + '</option>').join('') + '</select></label>' +
+    '<label class="field hide" id="pt-datef"><span>DATE</span><input class="inp" type="date" id="pt-date" min="' + manilaToday() + '" value="' + manilaToday() + '"></label>' +
+    '<div class="prog" style="grid-template-columns:1fr 1fr"><label class="field"><span>FROM</span><select class="mini" id="pt-start">' + times.slice(0, -1).map(t => opt(t, '08:00')).join('') + '</select></label><label class="field"><span>TO</span><select class="mini" id="pt-end">' + times.slice(1).map(t => opt(t, '10:00')).join('') + '</select></label></div>' +
+    '<label class="field"><span>NOTE (optional)</span><input class="inp" id="pt-note" maxlength="120" placeholder="e.g. visitors via Playtomic"></label><button class="btn b-gold b-full" data-act="ptadd">Hold for Playtomic</button></div>' +
+    '<div class="card"><b>Held for Playtomic</b>' + (L.length ? L.map(x => '<div class="row between" style="padding:10px 0;border-top:1px solid var(--line);margin-top:8px;gap:10px"><div><b>' + esc(x.date ? fmtDay(x.date) : 'Every ' + PT_DOW[x.dow]) + '</b><div class="small muted">' + esc(range(x.start_time, x.end_time)) + ' · ' + esc(x.court) + (x.note ? ' · ' + esc(x.note) : '') + '</div></div><button class="btn b-ghost b-sm" data-act="ptdel" data-id="' + x.id + '">Release</button></div>').join('') : '<p class="small muted">No courts held for Playtomic. Every slot is bookable on the UZU site.</p>') + '</div></div>';
 }
 async function stCourts() {
   const { data } = await sb.from('uzu_courts').select('*').order('sort');
@@ -2120,6 +2134,10 @@ document.addEventListener('click', async ev => {
     case 'booknow': openBookChooser(); break;
     case 'hday': S.homeDay = v; route(); break;
     case 'claimopen': openClaim(id); break;
+    case 'ptrep': b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('pt-dowf').classList.toggle('hide', v !== 'week'); $('pt-datef').classList.toggle('hide', v === 'week'); break;
+    case 'ptadd': run(async () => { const wk = document.querySelector('#pt-rep .on').dataset.v === 'week';
+      must(await sb.rpc('uzu_staff_playtomic_add', { p_court: $('pt-court').value, p_dow: wk ? +$('pt-dow').value : null, p_date: wk ? null : $('pt-date').value, p_start: $('pt-start').value, p_end: $('pt-end').value, p_note: $('pt-note').value })); await route(); }, 'Held for Playtomic'); break;
+    case 'ptdel': if (confirmTwice(b)) run(async () => { must(await sb.rpc('uzu_staff_playtomic_del', { p_id: id })); await route(); }, 'Released. It can be booked on the UZU site again.'); break;
     case 'claimpick': claimForm(id, v); break;
     case 'claimsignin': { try { localStorage.setItem('uzu_claim', JSON.stringify(S._claim)); } catch (e) {} closeModal(); S.after = location.hash.slice(1) || 'account'; signTab = 'in'; break; }
     case 'claimgoogle': run(async () => { try { localStorage.setItem('uzu_claim', JSON.stringify(S._claim)); localStorage.setItem('uzu_after', location.hash.slice(1) || 'account'); } catch (e) {}
@@ -2390,7 +2408,7 @@ document.addEventListener('input', ev => { if (ev.target.id === 'rs-txt') { cons
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
 
 /* ---------- "Familiar view": Playtomic-style player app + Playtomic Manager / TidyHQ-style staff admin ---------- */
-const SKIN = { get() { try { return localStorage.getItem('uzu_skin') || 'uzu'; } catch (e) { return 'uzu'; } } };
+const SKIN = { get() { try { localStorage.removeItem('uzu_skin'); } catch (e) {} return 'uzu'; } };
 S.skin = SKIN.get();
 function applySkin() { document.body.classList.toggle('skin-pt', S.skin === 'pt'); }
 applySkin();
@@ -2535,7 +2553,7 @@ const PT_TABS = [['', 'Home', '⌂'], ['courts', 'Book', '◫'], ['play', 'Open 
 const _renderNav = renderNav;
 renderNav = function () {
   _renderNav();
-  const l = $('links'); if (l && !l.querySelector('.skintog')) l.insertAdjacentHTML('beforeend', skinToggle('nav'));
+
 };
 const ptTabs = () => { const r = S.route === 'home' ? '' : S.route; return '<div class="pt-tabs"><div class="pt-wrap">' + PT_TABS.map(t => '<a href="#' + t[0] + '" class="' + (r === t[0] ? 'on' : '') + '">' + t[1] + '</a>').join('') + '<a href="#groups" class="' + (r === 'groups' ? 'on' : '') + '">My groups' + chBadge(chUnread()) + '</a><a href="#news" class="' + (r === 'news' ? 'on' : '') + '">Club news</a><a href="#results" class="' + (r === 'results' ? 'on' : '') + '">Rankings</a></div></div>'; };
 const _viewHome = viewHome;
