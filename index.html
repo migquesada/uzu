@@ -582,6 +582,8 @@ body.skin-pt .pm-shell{display:grid;grid-template-columns:236px 1fr;min-height:c
 .hm-courts a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none}.hm-courts b{display:block}.hm-courts small{color:var(--muted)}
 .hm-slots{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.hm-slots i{font-style:normal;font-size:12px;font-weight:700;background:var(--cream);border-radius:8px;padding:3px 7px}
 .hm-grp{display:flex;align-items:center;gap:12px;margin-top:18px;text-decoration:none}.hm-grp>span:first-child{font-size:26px}.hm-grp>span:nth-child(2){flex:1}.hm-grp b{display:block}.hm-grp small{color:var(--muted)}
+.claimnames{display:flex;flex-wrap:wrap;gap:8px}.claimnames .btn{min-width:96px}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:13px}.or:before,.or:after{content:'';flex:1;height:1px;background:var(--line)}
 .hm-hero{margin-top:12px}.hm-hero .wrap{padding-top:80px;padding-bottom:80px}
 .navsep{display:inline-block;width:1px;height:20px;background:rgba(255,255,255,.25);margin:0 6px;vertical-align:middle}
 .tabbar{display:none}
@@ -1294,6 +1296,7 @@ function sessCard(s, state, tag) {
   else if (s.status === 'closed') act = '<span class="pill p-mute">Bookings closed</span>';
   else if (started) act = '<span class="pill p-mute">In progress</span>';
   else act = '<button class="btn ' + (left > 0 ? 'b-green' : 'b-ghost') + ' b-sm" data-act="book" data-id="' + s.id + '">' + (left > 0 ? 'Book' : 'Join waitlist') + '</button>';
+  if (!S.staff && !(mine && mine.length) && s.names && s.names.length && !(s.date === manilaToday() && mins(s.end_time) <= manilaNowMins())) act += '<button class="btn b-ghost b-sm" data-act="claimopen" data-id="' + s.id + '">🙋 My name’s on the list</button>';
   return '<div class="sess' + (state ? ' ' + state : '') + '"><div class="time">' + esc(fmtT(s.start_time)) + '<div class="muted small" style="font-weight:500">to ' + esc(fmtT(s.end_time)) + '</div></div>' +
     '<div class="info">' + (tag || '') + '<div class="ttl">' + esc(s.title) + (s.group_id ? ' <span class="pill p-gp">Group Play</span>' : '') + (s.is_private ? ' <span class="pill p-mute">🔒 Private</span>' : '') + '</div><div class="meta">' + (s.group_id && s.host_name ? 'Hosted by <b>' + esc(s.host_name) + '</b> · ' : '') + esc(s.audience || '') + (s.audience ? ' · ' : '') + esc(priceTxt(s)) + '</div>' +
     '<div class="row" style="margin-top:6px;gap:8px">' + sportPill(s.sport) + '<div class="bar"><i style="width:' + pct + '%"></i></div><span class="spots">' + (left > 0 ? left + ' of ' + s.capacity + ' spots left' : 'Full' + (s.waiting ? ' · ' + s.waiting + ' waiting' : '')) + '</span></div>' + (s.names && s.names.length ? '<div class="roster">' + rosterHTML(s) + (s.waitnames && s.waitnames.length ? ' <b>· Waitlist:</b> ' + s.waitnames.map(esc).join(', ') : '') + '</div>' : '') + '</div>' +
@@ -1623,6 +1626,32 @@ function memberCard() {
   const m = S.membership || {}, code = 'UZU-' + String(S.user.id).replace(/[^a-z0-9]/gi, '').slice(0, 8).toUpperCase(); let qr = '';
   try { const q = window.qrcode(0, 'M'); q.addData(code); q.make(); qr = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {}
   return '<div class="mcard"><div><span class="small">' + (m.active ? 'MEMBER' : 'PLAYER') + '</span><b>' + esc((S.profile && S.profile.full_name) || S.user.email) + '</b><span class="small">' + (m.active ? (m.until ? 'Valid until ' + esc(fmtDay(m.until)) : 'Active') : 'Not a member yet') + '</span><span class="small">' + code + '</span></div><div class="qr">' + qr + '</div></div>';
+}
+const GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+/* ---------- CLAIM YOUR NAME (players added from WhatsApp lists) ---------- */
+async function openClaim(id) {
+  const s = (S._sess || {})[id]; const { data, error } = await sb.rpc('uzu_claimable', { p_session: id }); if (error) return toast(errMsg(error), true);
+  const L = data || [];
+  if (!L.length) return openModal('<button class="x" data-act="close">✕</button><h3>No names to claim</h3><p class="muted">Everyone on this list already has an account. If your name is missing, tap Book to add yourself.</p>');
+  openModal('<button class="x" data-act="close">✕</button><h3 style="margin-bottom:4px">Which one is you?</h3><p class="muted small" style="margin:0 0 14px">' + esc(s ? s.title + ' · ' + relDay(s.date, manilaToday()) + ' ' + fmtT(s.start_time) : '') + '</p><div class="claimnames">' +
+    L.map(x => '<button class="btn b-ghost" data-act="claimpick" data-id="' + x.booking_id + '" data-v="' + esc(x.name) + '">' + esc(x.name) + '</button>').join('') + '</div><p class="small muted" style="margin:14px 0 0">Claiming your name links this spot, and any other upcoming spots under your name, to your own account.</p>');
+}
+function claimForm(id, name) {
+  if (S.user) return run(async () => doClaim(id, name));
+  S._claim = { id, name };
+  const g = S.googleOn ? '<button class="btn b-google b-full" data-act="claimgoogle">' + GLOGO + 'Continue with Google</button><div class="or"><span>or use your email</span></div>' : '';
+  openModal('<button class="x" data-act="close">✕</button><h3 style="margin-bottom:4px">Hi ' + esc(name) + '!</h3><p class="muted small" style="margin:0 0 14px">Create your UZU account in one step. You’ll be signed in straight away and your spot will be yours.</p>' + g +
+    '<label class="field"><span>YOUR NAME</span><input id="cl-name" class="inp" value="' + esc(name) + '" autocomplete="name"></label><label class="field"><span>EMAIL</span><input id="cl-email" class="inp" type="email" autocomplete="email"></label>' +
+    '<label class="field"><span>CHOOSE A PASSWORD</span><input id="cl-pass" class="inp" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>' +
+    '<button class="btn b-gold b-full" data-act="claimsignup">Claim my spot</button><p class="small" style="margin:12px 0 0;text-align:center">Already have an account? <a href="#signin" data-act="claimsignin">Sign in</a></p>');
+}
+async function doClaim(id, name) {
+  const n = must(await sb.rpc('uzu_claim', { p_booking: id })); closeModal(); await route();
+  toast('Done, ' + name + '! ' + (n > 1 ? n + ' spots are' : 'Your spot is') + ' now in your account.');
+}
+async function finishPendingClaim() {
+  let c = null; try { c = JSON.parse(localStorage.getItem('uzu_claim') || 'null'); localStorage.removeItem('uzu_claim'); } catch (e) {}
+  if (c && S.user) { const r = await sb.rpc('uzu_claim', { p_booking: c.id }); setTimeout(() => toast(r.error ? errMsg(r.error) : 'Welcome, ' + c.name + '! Your spot is now in your account.', !!r.error), 400); }
 }
 function viewSignin() {
   if (signTab === 'forgot' || signTab === 'forgotsent') {
@@ -2090,6 +2119,18 @@ document.addEventListener('click', async ev => {
     case 'mode': setMode(v); break;
     case 'booknow': openBookChooser(); break;
     case 'hday': S.homeDay = v; route(); break;
+    case 'claimopen': openClaim(id); break;
+    case 'claimpick': claimForm(id, v); break;
+    case 'claimsignin': { try { localStorage.setItem('uzu_claim', JSON.stringify(S._claim)); } catch (e) {} closeModal(); S.after = location.hash.slice(1) || 'account'; signTab = 'in'; break; }
+    case 'claimgoogle': run(async () => { try { localStorage.setItem('uzu_claim', JSON.stringify(S._claim)); localStorage.setItem('uzu_after', location.hash.slice(1) || 'account'); } catch (e) {}
+      must(await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } })); }); break;
+    case 'claimsignup': run(async () => {
+      const c = S._claim, full_name = $('cl-name').value.trim() || c.name, email = $('cl-email').value.trim(), password = $('cl-pass').value;
+      if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error('Please enter your email'); if (password.length < 8) throw new Error('Password must be at least 8 characters');
+      const r = must(await sb.auth.signUp({ email, password, options: { data: { full_name, nickname: c.name.slice(0, 24) }, emailRedirectTo: location.origin + location.pathname } }));
+      if (!r.session) { try { localStorage.setItem('uzu_claim', JSON.stringify(c)); } catch (e) {} closeModal(); toast('Check your email to confirm, then sign in to finish claiming.'); return; }
+      await loadUser(); renderNav(); await doClaim(c.id, c.name);
+    }); break;
     case 'invitenew': openInviteForm(v || 'player'); break;
     case 'invrole': S._invRole = v; document.querySelectorAll('#inv-role button').forEach(x => x.classList.toggle('on', x.dataset.v === v)); $('iv-staffnote').style.display = v === 'staff' ? '' : 'none'; $('iv-go').textContent = v === 'staff' ? 'Send staff invitation' : 'Send invitation'; break;
     case 'invsend': run(async () => {
@@ -2154,7 +2195,7 @@ document.addEventListener('click', async ev => {
     case 'stab': signTab = v; route(); break;
     case 'signin': run(async () => {
       const email = $('su-email').value.trim(), password = $('su-pass').value;
-      must(await sb.auth.signInWithPassword({ email, password })); await loadUser(); go(S.staff ? 'staff' : (S.after || 'account')); S.after = null;
+      must(await sb.auth.signInWithPassword({ email, password })); await loadUser(); await finishPendingClaim(); go(S.staff ? 'staff' : (S.after || 'account')); S.after = null;
     }, 'Welcome back!'); break;
     case 'signup': run(async () => {
       const full_name = $('su-name').value.trim(), nickname = $('su-nick').value.trim() || full_name.split(' ')[0], phone = $('su-phone').value.trim(), email = $('su-email').value.trim(), password = $('su-pass').value;
@@ -2528,6 +2569,7 @@ viewHome = async function () {
   fetch(SB_URL + '/auth/v1/settings', { headers: { apikey: SB_KEY } }).then(r => r.json()).then(j => { S.googleOn = !!(j.external && j.external.google); if (S.route === 'signin') route(); }, () => {});
   const qs = new URLSearchParams(location.search), oauth = qs.has('code') || qs.has('error_description');
   await loadUser();
+  if (oauth) await finishPendingClaim();
   if (oauth) {
     let after = 'account'; try { after = localStorage.getItem('uzu_after') || 'account'; localStorage.removeItem('uzu_after'); } catch (e) {}
     history.replaceState(null, '', location.pathname + '#' + (S.user ? (S.staff ? 'staff' : after) : 'signin'));
