@@ -582,6 +582,7 @@ body.skin-pt .pm-shell{display:grid;grid-template-columns:236px 1fr;min-height:c
 .hm-courts a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none}.hm-courts b{display:block}.hm-courts small{color:var(--muted)}
 .hm-slots{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.hm-slots i{font-style:normal;font-size:12px;font-weight:700;background:var(--cream);border-radius:8px;padding:3px 7px}
 .hm-grp{display:flex;align-items:center;gap:12px;margin-top:18px;text-decoration:none}.hm-grp>span:first-child{font-size:26px}.hm-grp>span:nth-child(2){flex:1}.hm-grp b{display:block}.hm-grp small{color:var(--muted)}
+.hm-hero{margin-top:12px}.hm-hero .wrap{padding-top:80px;padding-bottom:80px}
 .navsep{display:inline-block;width:1px;height:20px;background:rgba(255,255,255,.25);margin:0 6px;vertical-align:middle}
 .tabbar{display:none}
 @media(max-width:820px){
@@ -1008,6 +1009,9 @@ async function viewHome() {
   const un = chUnread();
   h += '<a class="card hm-grp" href="#groups"><span>💬</span><span><b>' + (S.user ? 'My groups' : 'Groups') + '</b><small>' + (un ? un + ' new update' + (un > 1 ? 's' : '') : 'Men’s, Ladies, Mixed, Kids, Football, Find a game') + '</small></span>' + chBadge(un) + '<span class="muted">›</span></a></div>';
   // 5 · the club, kept below
+  h += '<section class="x-hero sub hm-hero" style="' + bg(PHOTOS.home, 2500) + '"><div class="wrap"><div class="x-kick">El Nido · Palawan · Philippines</div><h1>One of Asia’s most beautiful <i>padel & social clubs.</i></h1>' +
+    '<p>Padel, football, recovery and an all-day bistro — all in one tropical club.</p><div class="btns"><button class="btn b-gold btn-lg" data-act="booknow">Book now</button><a class="btn b-ghostl btn-lg" href="#schedule">See what’s on</a></div>' +
+    '<div class="x-chips"><span>🕖 Open daily 7 AM – 10 PM</span><span>🌧️ Covered courts — play rain or shine</span></div></div></section>';
   return h + '<section class="x-sec"><div class="wrap"><div class="x-kick">The club</div><div class="x-h">Padel, football, recovery and a bistro</div><div class="x-venues">' + ['padel', 'football', 'recovery', 'bistro'].map(k => { const V = VENUES[k]; return '<a class="x-venue" href="#' + k + '" style="' + bg(V.card, 1000) + '"><div><h3>' + esc(V.name) + '</h3><p>' + esc(V.blurb) + '</p><span>Prices & info →</span></div></a>'; }).join('') + '</div></div></section>' +
     ctaBand() + visitHTML();
 }
